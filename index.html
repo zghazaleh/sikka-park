@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sikka Park Jumeirah 2</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a proposal read top to bottom. Evidence first (photo scrubber), then the model, then the case and the ask. */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --ink:#14213d; --muted:#55607a; --line:#d8dce6;
+  --gold:#b8892b; --gold-ink:#7d5c12; --play:#1f9a94; --navy:#17294d;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#0d1526; --surface:#152037; --ink:#eef1f7; --muted:#a6afc5; --line:#2a3854; --gold:#e0b45a; --gold-ink:#e6c074; --play:#49c4bd; --navy:#0a1120; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#0d1526; --surface:#152037; --ink:#eef1f7; --muted:#a6afc5; --line:#2a3854; --gold:#e0b45a; --gold-ink:#e6c074; --play:#49c4bd; --navy:#0a1120; color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);letter-spacing:-0.01em}
+h2{font-size:clamp(1.4rem,3.4vw,1.9rem)}
+h3{font-family:var(--body);font-size:1rem;font-weight:600}
+p{margin:0}
+a{color:var(--gold-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+header.top{padding:28px 0 8px}
+.hero{display:grid;gap:24px;align-items:start}
+.hero-text{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.08rem;max-width:60ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.fact{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.fact b{font-family:var(--display);font-size:1.45rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.fact span{font-size:.82rem;color:var(--muted)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;max-width:68ch}
+
+/* before / after scrubber */
+.scrub{position:relative;border-radius:12px;overflow:hidden;background:#222;aspect-ratio:3/4;width:100%;max-width:520px;margin:0 auto;--p:50%;border:1px solid var(--line)}
+.scrub canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.walkbar{max-width:520px;margin:12px auto 0;display:grid;gap:10px}
+.walkbar .row{flex-wrap:nowrap}
+.walkbar .slider{flex:1;min-width:0}
+.walkcap{font-size:.9rem;min-height:3.1em}
+.walkcap b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:6px 10px;min-height:36px;font-size:.85rem}
+.scrub .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.scrub .knob{position:absolute;top:50%;left:var(--p);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#14213d;display:grid;place-items:center;font-size:18px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none}
+.scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.tag{position:absolute;top:10px;padding:4px 9px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.04em;background:rgba(13,21,38,.78);color:#fff;pointer-events:none}
+.tag.l{left:10px}.tag.r{right:10px;background:#b8892b;color:#14213d}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;max-width:520px;margin-inline:auto}
+figure{margin:0}
+
+/* 3D stage */
+.stage{position:relative;border-radius:12px;overflow:hidden;background:#cfd9e2;border:1px solid var(--line);aspect-ratio:4/5;max-height:78vh;width:100%}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;touch-action:none;cursor:ew-resize;display:grid;place-items:center}
+.split::before{content:"";position:absolute;top:0;bottom:0;left:21px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.split i{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;color:#14213d;display:grid;place-items:center;font-style:normal;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.zonecap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(13,21,38,.82);color:#fff;border-radius:10px;padding:9px 12px;font-size:.86rem;pointer-events:none}
+.zonecap b{display:block;font-size:.92rem}
+.controls{display:grid;gap:12px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 13px;min-height:42px;cursor:pointer}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button.primary{background:var(--gold);border-color:var(--gold);color:#14213d;font-weight:600}
+.slider{display:grid;gap:4px}
+.slider label{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+input[type=range].pos{width:100%;accent-color:var(--gold);height:32px}
+.ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+
+/* plan strip */
+.plan{display:flex;height:46px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.plan div{display:grid;place-items:center;font-size:.8rem;font-weight:600;color:#14213d;min-width:0}
+.route{height:22px;margin-top:3px;border-radius:6px;border:1px solid var(--line);background:repeating-linear-gradient(90deg,#b0705a 0 10px,#a06450 10px 20px);display:grid;place-items:center;font-size:.72rem;color:#fff;letter-spacing:.04em}
+.zones{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.zones li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.zones .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.85rem;color:#14213d}
+.zones small{color:var(--muted);font-variant-numeric:tabular-nums}
+.two{display:grid;gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.grid{display:grid;gap:12px}
+.card .src{font-size:.78rem;color:var(--muted)}
+.kind{font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);align-self:flex-start}
+.kind.fact{border-color:var(--play);color:var(--play)}
+.kind.est{border-color:var(--gold);color:var(--gold-ink)}
+ol.ask{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:a}
+ol.ask li{counter-increment:a;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--navy);color:#eef1f7;border-radius:10px;padding:14px}
+ol.ask li::before{content:counter(a);font-family:var(--display);font-size:1.6rem;line-height:1;color:#e0b45a}
+ol.ask b{display:block}
+ol.ask span{color:#c3cadb;font-size:.92rem}
+ul.plain{margin:0;padding-left:18px;display:grid;gap:6px}
+svg text{font-family:var(--body)}
+footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+@media (min-width:860px){
+  .hero{grid-template-columns:1.05fr .95fr;gap:40px}
+  .stage{aspect-ratio:16/9}
+  .two{grid-template-columns:1fr 1fr}
+  .grid.g2{grid-template-columns:1fr 1fr}
+  .grid.g3{grid-template-columns:repeat(3,1fr)}
+  .zones{grid-template-columns:1fr 1fr}
+  .controls{grid-template-columns:auto 1fr;align-items:end}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Residents' proposal to Dubai Municipality · Jumeirah 2</p>
+      <h1>Turn the sikka between Street 24A and Street 26A into a children's park</h1>
+      <p class="lede">The lane is paved, walled on both sides and closed to through traffic in practice. Children already play in it every evening. A linear pocket park for children under 8 would give the surrounding villas a safe, shaded play space within a short walk, while keeping a clear route for service and emergency access.</p>
+      <div class="facts">
+        <div class="fact"><b>≈ 500 m²</b><span>72 m long (Google Maps) × about 7 m wide</span></div>
+        <div class="fact"><b>3.5 m</b><span>clear service route kept along one wall</span></div>
+        <div class="fact"><b>Under 8s</b><span>four play zones, plus seating for families</span></div>
+        <div class="fact"><b>AED 0.5–0.8m</b><span>indicative, from DM programme averages</span></div>
+      </div>
+    </div>
+    <figure>
+      <div class="scrub" id="scrub">
+        <canvas id="walkCv" width="810" height="1080" role="img" aria-label="Photorealistic view along the sikka. Left of the handle: the lane today, brick pavers between two boundary walls. Right: the proposed park, with new interlock paving, rubber play surface, trees, shade sails, play equipment, a living wall and a painted scooter lane."></canvas>
+        <span class="tag l">Today</span><span class="tag r">Proposed</span>
+        <div class="bar"></div><div class="knob" aria-hidden="true">↔</div>
+        <input id="scrubRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare today with the proposal">
+      </div>
+      <div class="walkbar">
+        <div class="row">
+          <button id="wplay" class="primary">Walk the lane</button>
+          <div class="slider">
+            <label for="wpos"><span>Position</span><span id="wposOut">3 m from Street 26A</span></label>
+            <input class="pos" id="wpos" type="range" min="0" max="63" step="0.05" value="0" aria-label="Position along the sikka">
+          </div>
+        </div>
+        <p class="walkcap" id="wcap"><b></b><span class="muted"></span></p>
+        <div class="chips" id="wchips" role="group" aria-label="Jump to a zone"></div>
+      </div>
+      <figcaption>Drag across the picture to compare today with the proposal; use the slider or the button to walk 63 m up the lane. The first view is a photograph taken in the sikka in November 2026, with the concept rendered in Blender from the same viewpoint and placed on it. Every further view is computer-generated on both sides: today's lane is rebuilt from the photograph and the measured length. The people in the proposed views are computer-generated figures, not real children. It shows intent, not a construction design.</figcaption>
+    </figure>
+  </div>
+</div></header>
+
+<section id="walk"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Live model</p>
+    <h2>Look around freely, from above, or in the evening</h2>
+    <p class="muted">A simpler real-time model of the same design. Drag the scene to look in any direction, switch to the overview or to evening lighting, and drag the white handle to wipe between today and the proposal.</p>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="Interactive 3D model of the sikka"></canvas>
+    <span class="tag l">Today</span><span class="tag r">Proposed</span>
+    <div class="split" id="split" role="slider" aria-label="Wipe between today and proposed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" tabindex="0"><i>↔</i></div>
+    <div class="zonecap" id="zonecap"><b>Gateway</b><span></span></div>
+  </div>
+  <div class="controls">
+    <div class="row">
+      <div class="seg" role="group" aria-label="View">
+        <button id="vWalk" aria-pressed="true">Walk</button><button id="vOver" aria-pressed="false">Overview</button>
+      </div>
+      <div class="seg" role="group" aria-label="Time of day">
+        <button id="tDay" aria-pressed="true">Day</button><button id="tEve" aria-pressed="false">Evening</button>
+      </div>
+      <button id="tour" class="primary">Play walk-through</button>
+    </div>
+    <div class="slider">
+      <label for="pos"><span>Position along the sikka</span><span id="posOut">4 m</span></label>
+      <input class="pos" id="pos" type="range" min="2" max="70" step="0.5" value="4">
+      <div class="ends"><span>Street 26A</span><span>Street 24A</span></div>
+    </div>
+  </div>
+  <div class="row" id="chips" style="margin-top:12px" role="group" aria-label="Jump to a zone"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">The design</p>
+    <h2>Half the width becomes play space. The other half stays a clear route.</h2>
+    <p class="muted">Play equipment sits in a 3.5 m strip along the hedge-side wall. The remaining 3.5 m is relaid in new interlock pavers, gains a painted scooter and cycle lane for children, and stays free of fixed objects.</p>
+  </div>
+  <div class="two">
+    <div>
+      <div class="plan" aria-hidden="true">
+        <div style="width:7.5%;background:#86b35f"></div><div style="width:20%;background:#57b8b2">1</div><div style="width:5%;background:#86b35f"></div>
+        <div style="width:22.5%;background:#ee8f76">2</div><div style="width:5%;background:#86b35f"></div><div style="width:15%;background:#78a6d6">3</div>
+        <div style="width:5%;background:#86b35f"></div><div style="width:12.5%;background:#d9b77c">4</div><div style="width:7.5%;background:#86b35f"></div>
+      </div>
+      <div class="route">3.5 M CLEAR ROUTE · NEW INTERLOCK · SCOOTER LANE</div>
+      <div class="ends" style="margin-top:4px"><span>Street 26A · 0 m</span><span>72 m · Street 24A</span></div>
+      <ul class="zones">
+        <li><span class="n" style="background:#57b8b2">1</span><div><h3>Toddler garden <small>· 14 m</small></h3><p class="small muted">Rubber and grass mounds, play house, low slide and spring riders for ages 1 to 4, under a shade sail.</p></div></li>
+        <li><span class="n" style="background:#ee8f76">2</span><div><h3>Junior play <small>· 16 m</small></h3><p class="small muted">Low swings with a basket seat, and a low play tower with net and slide for ages 4 to 8, shaded by trees.</p></div></li>
+        <li><span class="n" style="background:#78a6d6">3</span><div><h3>Games court <small>· 11 m</small></h3><p class="small muted">Hopscotch, in-ground trampolines, stepping pods and a balance beam.</p></div></li>
+        <li><span class="n" style="background:#d9b77c">4</span><div><h3>Family majlis <small>· 9 m</small></h3><p class="small muted">Pergola, benches and a table so parents and grandparents can sit within sight of the children.</p></div></li>
+        <li><span class="n" style="background:#86b35f">·</span><div><h3>Gateways and green bays</h3><p class="small muted">Removable bollards, date palms and a name totem at each street. Lawn bays with three ghaf trees each between zones, 21 trees in all. Drinking fountain, bins, scooter hoops.</p></div></li>
+        <li><span class="n" style="background:#4f8a3c;color:#fff">❧</span><div><h3>Planting</h3><p class="small muted">Five planted arches span the lane with 4.6 m clear beneath. Climbers on trellis cover most of the long wall, with mural panels between. Shrub beds run along the hedge-side wall, with bougainvillea on the wall tops and vines over the pergola. We recommend native, low-water species on drip irrigation.</p></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Cross-section</h3>
+      <svg viewBox="0 0 320 196" role="img" aria-label="Cross-section: 3.5 metre play strip under a shade sail on the left, 3.5 metre clear route on the right, between two boundary walls" style="width:100%;height:auto">
+        <rect x="54" y="88" width="6" height="62" fill="#c9c6bd"/><rect x="256" y="69" width="6" height="81" fill="#c2b996"/>
+        <rect x="60" y="146" width="98" height="5" fill="#1f9a94"/><rect x="158" y="146" width="98" height="5" fill="#b0705a"/>
+        <line x1="20" y1="151" x2="300" y2="151" stroke="currentColor" stroke-width="1"/>
+        <line x1="64" y1="151" x2="64" y2="24" stroke="currentColor" stroke-width="2.5"/><line x1="160" y1="151" x2="160" y2="48" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M64 27 Q112 46 160 51" fill="none" stroke="#b8892b" stroke-width="4"/>
+        <circle cx="100" cy="124" r="5" fill="currentColor"/><line x1="100" y1="129" x2="100" y2="146" stroke="currentColor" stroke-width="3"/>
+        <rect x="118" y="120" width="26" height="4" fill="#e8694a"/><line x1="121" y1="124" x2="121" y2="146" stroke="currentColor"/><line x1="141" y1="124" x2="141" y2="146" stroke="currentColor"/>
+        <circle cx="206" cy="108" r="6" fill="currentColor"/><line x1="206" y1="114" x2="206" y2="146" stroke="currentColor" stroke-width="4"/>
+        <ellipse cx="34" cy="76" rx="22" ry="16" fill="#4e7d3f"/><ellipse cx="44" cy="62" rx="14" ry="11" fill="#5f8f4c"/>
+        <g fill="currentColor" font-size="10" text-anchor="middle">
+          <line x1="60" y1="168" x2="158" y2="168" stroke="currentColor"/><line x1="158" y1="168" x2="256" y2="168" stroke="currentColor"/>
+          <line x1="60" y1="163" x2="60" y2="173" stroke="currentColor"/><line x1="158" y1="163" x2="158" y2="173" stroke="currentColor"/><line x1="256" y1="163" x2="256" y2="173" stroke="currentColor"/>
+          <text x="109" y="184">3.5 m play strip</text><text x="207" y="184">3.5 m clear route</text>
+          <text x="112" y="18" fill="#b8892b" style="fill:var(--gold-ink)">shade sail, 3.5–4.4 m</text>
+          <text x="284" y="64" text-anchor="start" font-size="9">2.9 m</text><text x="36" y="104" font-size="9">2.2 m</text>
+        </g>
+      </svg>
+      <p class="small muted">Wall heights and lane width are estimates from photographs and need a site survey.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Why it fits</p>
+    <h2>The proposal applies Dubai Municipality's own park programme to a site that needs no land</h2>
+  </div>
+  <div class="grid g2">
+    <div class="card"><span class="kind fact">Published fact</span><h3>35 new parks planned for 2026</h3><p class="small">Dubai Municipality announced 35 parks across 23 residential communities this year: more than 340,000 m² for AED 348 million.</p><p class="src">Source: <a href="https://www.thenationalnews.com/news/uae/2026/04/05/dubai-to-open-35-parks-this-year/">The National, 5 April 2026</a></p></div>
+    <div class="card"><span class="kind fact">Published fact</span><h3>310 new parks by 2040</h3><p class="small">The Municipality's stated target to 2040 is 310 new parks and upgrades to more than 220 existing ones.</p><p class="src">Source: <a href="https://www.thenationalnews.com/news/uae/2026/04/05/dubai-to-open-35-parks-this-year/">The National, 5 April 2026</a></p></div>
+    <div class="card"><span class="kind fact">Published fact</span><h3>Parks within a 150 m walk</h3><p class="small">Dubai's new planning model for Madinat Latifa and Al Yalayis places green space within 150 m of homes, in support of the Year of the Family.</p><p class="src">Source: <a href="https://gulfnews.com/uae/environment/sheikh-hamdan-announces-152-new-dubai-parks-33km-of-cycling-tracks-1.500372870">Gulf News</a></p></div>
+    <div class="card"><span class="kind fact">Published fact</span><h3>Unfenced family parks are an existing format</h3><p class="small">The Municipality opened a 10,500 m² unfenced family park in Al Aweer II in January 2025, with children's play areas and tracks.</p><p class="src">Source: <a href="https://www.mediaoffice.ae/en/news/2025/january/23-01/dubai-municipality-unveils-an-unfenced-family-park-in-al-aweer-ii">Dubai Media Office</a></p></div>
+  </div>
+  <div class="card" style="margin-top:12px"><span class="kind">Our argument</span>
+    <ul class="plain small">
+      <li>Jumeirah 2 is an established villa district with little vacant land. The sikka is already public, already paved and already walled, so a park here needs no land acquisition.</li>
+      <li>Demand is visible. The photograph was taken on an ordinary evening; children were already using the lane for scooters and running.</li>
+      <li>On satellite imagery the same lane appears to continue west from Street 24A to Street 22A. That could be a second phase.</li>
+      <li>The same template could be repeated in other sikkas across older districts, at small unit cost.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">What stays protected</p>
+    <h2>Access, utilities and neighbours</h2>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Service and emergency access</h3><p class="small">A 3.5 m route runs the full length with no fixed objects. Bollards at both ends are removable. Shade posts stand outside the route.</p></div>
+    <div class="card"><h3>Utilities</h3><p class="small">The route is relaid in new interlock on a sand bed, which can be lifted and relaid for utility work, so chambers remain reachable. One cover in the photographs is marked E.T.C., which indicates a telecom chamber. Rubber surfacing is laid in panels that can be lifted and relaid.</p></div>
+    <div class="card"><h3>Neighbours</h3><p class="small">Equipment is sized for under-8s, so the park does not draw older groups. No ball courts and no amplified sound. Nothing rises above the walls except shade sails, arches and trees, so there is no overlooking. Lights are warm, shielded and can dim at a set hour.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Cost and delivery</p>
+    <h2>Start with a reversible pilot</h2>
+  </div>
+  <div class="grid g2">
+    <div class="card"><span class="kind est">Estimate</span><h3>Indicative cost: AED 0.5 to 0.8 million</h3><p class="small">The 2026 programme averages about AED 1,020 per m² (AED 348 million ÷ 340,000 m²). At about 500 m² that is roughly AED 0.5 million. Small sites carry more equipment and shade per square metre, so we allow up to 1.5 times that figure. This is an order of magnitude, not a quotation.</p></div>
+    <div class="card"><span class="kind">Recommendation</span><h3>Two phases</h3><ul class="plain small"><li><b>Pilot, about 90 days:</b> removable bollards, scooter lane and games painted on the existing pavers, planters, movable seating. Fully reversible.</li><li><b>Permanent works:</b> new interlock on the route, rubber surfacing, shade sails, equipment, trees, lighting and mural, informed by how the pilot is used.</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">The ask</p>
+    <h2>Three decisions we are requesting</h2>
+  </div>
+  <ol class="ask">
+    <li><div><b>A site visit with the Public Facilities Agency</b><span>To walk the lane with residents and confirm it is suitable.</span></div></li>
+    <li><div><b>Confirmation of the lane's status and the approval route</b><span>Who holds the right of way, and which no-objection certificates apply (we expect RTA, DEWA, the telecom operator and Civil Defence).</span></div></li>
+    <li><div><b>Approval of the 90-day pilot</b><span>Low cost, reversible, and it produces evidence for the permanent design.</span></div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Assumptions and open items</p>
+    <h2>What still needs checking</h2>
+  </div>
+  <ul class="plain small" style="max-width:72ch">
+    <li><b>Dimensions.</b> Length is 71.8 m kerb to kerb, measured on Google Maps satellite imagery. Width (about 6.5 to 7 m) and wall heights are estimated from that imagery and from photographs. A survey will change the quantities.</li>
+    <li><b>Ownership and right of way.</b> Not yet confirmed. The approval bodies listed above are our expectation, not confirmed requirements.</li>
+    <li><b>Clear route width.</b> 3.5 m is our working figure. Civil Defence and the right-of-way holder may set a different width, or a different height under the arches and sails.</li>
+    <li><b>Underground services.</b> Only one chamber is visible in the photographs. A utilities survey is needed before fixing post and tree positions.</li>
+    <li><b>Neighbour support.</b> Letters from the adjoining villas are not yet collected.</li>
+    <li><b>Interlock.</b> The existing pavers are worn and stained. We propose new interlock on the route; the cost range above has not been adjusted for it.</li>
+    <li><b>Irrigation.</b> No water supply point is confirmed for planting.</li>
+    <li><b>Design detail.</b> Equipment, planting species, mural artwork and gateway names in the model are placeholders.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Concept prepared by residents of Jumeirah 2, November 2026. Images and model are illustrative. Lane length measured with the Google Maps distance tool on satellite imagery (Airbus, Maxar; map data 2026).</p>
+  <ul>
+    <li><a href="https://www.thenationalnews.com/news/uae/2026/04/05/dubai-to-open-35-parks-this-year/">The National: Dubai to open 35 parks this year</a></li>
+    <li><a href="https://mediaoffice.ae/en/news/2026/april/05-04/dubai-municipality-35-parks">Dubai Media Office: Dubai Municipality, 35 parks</a></li>
+    <li><a href="https://gulfnews.com/uae/environment/sheikh-hamdan-announces-152-new-dubai-parks-33km-of-cycling-tracks-1.500372870">Gulf News: 152 new parks, green space within 150 metres</a></li>
+    <li><a href="https://www.mediaoffice.ae/en/news/2025/january/23-01/dubai-municipality-unveils-an-unfenced-family-park-in-al-aweer-ii">Dubai Media Office: unfenced family park in Al Aweer II</a></li>
+  </ul>
+</div></footer>
+
+<script src="three.min.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  // photoreal walk with a today / proposed wipe: 64 rendered viewpoints one metre apart, cross-dissolved with a push-in
+  (function () {
+    var sc = document.getElementById('scrub'), sr = document.getElementById('scrubRange'), cv = document.getElementById('walkCv'), g = cv.getContext('2d');
+    var pos = document.getElementById('wpos'), out = document.getElementById('wposOut'), cap = document.getElementById('wcap'), play = document.getElementById('wplay');
+    var N = 63, p = 0, split = 0.5, playing = 0, last = 0, raf = 0, started = false, W = cv.width, H = cv.height;
+    var im = { a: [], b: [] }, T2 = 2 * Math.tan(33.5 * Math.PI / 180);
+    function url(k, i) { return i === 0 ? (k === 'a' ? 'after.jpg' : 'before.jpg') : 'walk/' + (k === 'a' ? 'after' : 'before') + '_' + (i < 10 ? '0' : '') + i + '.jpg'; }
+    function get(k, i, cb) {
+      var m = im[k][i]; if (m) { if (cb) { if (m.ok || m.bad) cb(); else m.cbs.push(cb); } return m; }
+      m = im[k][i] = new Image(); m.cbs = cb ? [cb] : []; m.decoding = 'async';
+      m.onload = function () { m.ok = true; req(); m.cbs.forEach(function (f) { f(); }); m.cbs = []; };
+      m.onerror = function () { m.bad = true; m.cbs.forEach(function (f) { f(); }); m.cbs = []; };
+      m.src = url(k, i); return m;
+    }
+    function ok(i) { return im.a[i] && im.a[i].ok && im.b[i] && im.b[i].ok; }
+    function near(i) { for (var d = 0; d <= N; d++) { if (i - d >= 0 && ok(i - d)) return i - d; if (i + d <= N && ok(i + d)) return i + d; } return -1; }
+    function vp(i) {                                  // where the lane's vanishing point sits in frame i (matches the render camera path)
+      var e = Math.min(1, i / 7); e = e * e * (3 - 2 * e);
+      return [0.5 + Math.tan(5 * (1 - e) * Math.PI / 180) / (0.75 * T2), 0.5 + Math.tan((-13.6 + 5.6 * e) * Math.PI / 180) / T2];
+    }
+    function blit(k, i, s, alpha) {
+      var m = im[k][i], v = vp(i); g.globalAlpha = alpha;
+      g.drawImage(m, v[0] * W * (1 - s), v[1] * H * (1 - s), W * s, H * s);
+    }
+    function paint(k) {
+      var i = Math.floor(p), f = p - i;
+      if (!ok(i)) { i = near(i); f = 0; if (i < 0) return; }
+      if (f > 0.001 && i < N && ok(i + 1)) { blit(k, i, 1 + f * 0.13, 1); blit(k, i + 1, 1 - (1 - f) * 0.1, f * f * (3 - 2 * f)); }
+      else blit(k, i, 1, 1);
+      g.globalAlpha = 1;
+    }
+    function draw() {
+      raf = 0;
+      if (playing) {
+        var t = performance.now(), dt = Math.min(0.1, (t - last) / 1000); last = t;
+        var nx = Math.min(N, Math.ceil(p + 0.001));
+        if (ok(nx)) p = Math.min(N, p + dt * 1.6);                 // about walking pace; waits if the next view is still loading
+        if (p >= N) stop();
+        sync();
+      }
+      var x = Math.round(split * W);
+      g.save(); g.beginPath(); g.rect(0, 0, x, H); g.clip(); paint('b'); g.restore();
+      g.save(); g.beginPath(); g.rect(x, 0, W - x, H); g.clip(); paint('a'); g.restore();
+      if (playing) req();
+    }
+    function req() { if (!raf) raf = requestAnimationFrame(draw); }
+    var Z = (window.Sikka && Sikka.ZONES) || [], ranges = [[0, 5], [5, 22], [22, 41], [41, 56], [56, 72]];
+    function sync() {
+      pos.value = p; var s = 3.4 + p; out.textContent = Math.round(s) + ' m from Street 26A';
+      if (Z.length) { var j = 0; for (var q = 0; q < ranges.length; q++) if (s + 6 >= ranges[q][0]) j = q; cap.firstChild.textContent = 'Ahead: ' + Z[j].name + ' · ' + Z[j].len; cap.lastChild.textContent = Z[j].text; }
+    }
+    function preload() {                              // fetch the views in walking order, two at a time, once someone starts to walk
+      if (started) return; started = true; var i = 1;
+      (function next() { if (i > N) return; var k = i++, left = 2, done = function () { if (!--left) next(); }; get('a', k, done); get('b', k, done); })();
+    }
+    function stop() { playing = 0; play.textContent = p >= N ? 'Walk again' : 'Walk the lane'; }
+    function go(v) { p = Math.max(0, Math.min(N, v)); get('a', Math.floor(p)); get('b', Math.floor(p)); get('a', Math.min(N, Math.floor(p) + 1)); get('b', Math.min(N, Math.floor(p) + 1)); sync(); req(); }
+    play.addEventListener('click', function () {
+      preload(); if (playing) { stop(); return; }
+      if (p >= N - 0.01) p = 0; playing = 1; last = performance.now(); play.textContent = 'Pause'; req();
+    });
+    pos.addEventListener('input', function () { preload(); if (playing) stop(); go(+pos.value); });
+    Z.forEach(function (z) {
+      var b = document.createElement('button'); b.textContent = z.name;
+      b.addEventListener('click', function () { preload(); if (playing) stop(); go(Math.round(Math.max(0, Math.min(N, z.s - 3.4 - 5)))); });
+      document.getElementById('wchips').appendChild(b);
+    });
+    function setScrub() { split = sr.value / 100; sc.style.setProperty('--p', sr.value + '%'); req(); }
+    sr.addEventListener('input', setScrub);
+    get('a', 0); get('b', 0); setScrub(); sync();
+    window.__walk = { go: go, state: function () { return { p: p, loaded: im.a.filter(function (m) { return m && m.ok; }).length + im.b.filter(function (m) { return m && m.ok; }).length }; } };
+  })();
+
+  // 3D viewer
+  var stage = document.getElementById('stage'), cv = document.getElementById('gl'), cap = document.getElementById('zonecap');
+  var R;
+  try { if (!window.THREE || !window.Sikka) throw 0; R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); }
+  catch (e) { cap.innerHTML = '<b>3D view unavailable</b><span>This device could not start the live model. The walk at the top of the page shows the same proposal.</span>'; document.getElementById('split').style.display = 'none'; return; }
+  var small = Math.min(window.innerWidth, window.innerHeight) < 700;
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  var S = Sikka.build(THREE, { shadow: small ? 1024 : 2048, onLoad: function () { req(); } });
+  var cam = new THREE.PerspectiveCamera(66, 1, 0.1, 600); cam.rotation.order = 'YXZ';
+  var st = { view: 'walk', s: 4, yaw: 0.3, pitch: -0.07, az: 0.55, el: 0.95, dist: 34, split: 0.38, tour: 0 };
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var dirty = true, rafOn = false;
+
+  function place() {
+    if (st.view === 'walk') { cam.fov = 66; cam.position.set(1.75, 1.55, -st.s); cam.rotation.set(st.pitch, st.yaw, 0); }
+    else {
+      cam.fov = 42; var tz = -st.s, ce = Math.cos(st.el);
+      cam.position.set(st.dist * ce * Math.sin(st.az), 1 + st.dist * Math.sin(st.el), tz + st.dist * ce * Math.cos(st.az));
+      cam.lookAt(0, 1, tz);
+    }
+    cam.updateProjectionMatrix();
+  }
+  function size() {
+    var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    R.setSize(w, h, false); cam.aspect = w / h; req();
+  }
+  function draw() {
+    place();
+    var w = stage.clientWidth, h = stage.clientHeight, sx = Math.round(st.split * w);
+    R.setViewport(0, 0, w, h); R.setScissorTest(true);
+    if (sx > 0) { S.prop.visible = false; R.setScissor(0, 0, sx, h); R.render(S.scene, cam); }
+    if (sx < w) { S.prop.visible = true; R.setScissor(sx, 0, w - sx, h); R.render(S.scene, cam); }
+  }
+  function frame(t) {
+    rafOn = false;
+    if (st.tour) {
+      var k = (t - st.tour) / 26000;
+      if (k >= 1) { stopTour(); } else { st.s = 3 + 66 * k; st.yaw = 0.3 + 0.14 * Math.sin(k * 14); syncPos(); dirty = true; }
+    }
+    if (dirty) { dirty = false; draw(); }
+    if (st.tour) req0();
+  }
+  function req0() { if (!rafOn) { rafOn = true; requestAnimationFrame(frame); } }
+  function req() { dirty = true; req0(); }
+
+  // zone caption and position readout
+  var Z = Sikka.ZONES, ranges = [[0, 5], [5, 22], [22, 41], [41, 56], [56, 72]];
+  function syncPos() {
+    $('pos').value = st.s; $('posOut').textContent = Math.round(st.s) + ' m';
+    var look = st.s + (st.view === 'walk' ? 6 : 0), i = 0;
+    for (var j = 0; j < ranges.length; j++) if (look >= ranges[j][0]) i = j;
+    cap.firstChild.textContent = Z[i].name + ' · ' + Z[i].len; cap.lastChild.textContent = Z[i].text;
+  }
+  $('pos').addEventListener('input', function () { stopTour(); st.s = +this.value; syncPos(); req(); });
+  Z.forEach(function (z) {
+    var b = document.createElement('button'); b.textContent = z.name;
+    b.addEventListener('click', function () { stopTour(); st.s = clamp(st.view === 'walk' ? z.s - 5 : z.s, 2, 70); if (st.view === 'walk') { st.yaw = 0.3; st.pitch = -0.07; } syncPos(); req(); });
+    $('chips').appendChild(b);
+  });
+
+  // view, time, tour
+  function press(a, b) { a.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-pressed', 'false'); }
+  $('vWalk').addEventListener('click', function () { st.view = 'walk'; press(this, $('vOver')); syncPos(); req(); });
+  $('vOver').addEventListener('click', function () { stopTour(); st.view = 'over'; press(this, $('vWalk')); syncPos(); req(); });
+  $('tDay').addEventListener('click', function () { S.setTime('day'); press(this, $('tEve')); req(); });
+  $('tEve').addEventListener('click', function () { S.setTime('evening'); press(this, $('tDay')); req(); });
+  function stopTour() { if (st.tour) { st.tour = 0; $('tour').textContent = 'Play walk-through'; } }
+  $('tour').addEventListener('click', function () {
+    if (st.tour) { stopTour(); return; }
+    st.view = 'walk'; press($('vWalk'), $('vOver')); st.pitch = -0.07; st.tour = performance.now(); this.textContent = 'Stop walk-through'; req();
+  });
+
+  // look around: horizontal drag on touch (vertical swipes scroll the page), both axes with a mouse
+  var ptrs = {}, n = 0, pinch = 0;
+  cv.addEventListener('pointerdown', function (e) { try { cv.setPointerCapture(e.pointerId); } catch (x) {} ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; n++; pinch = 0; stopTour(); });
+  cv.addEventListener('pointermove', function (e) {
+    var p = ptrs[e.pointerId]; if (!p) return;
+    var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (n >= 2) {
+      var ks = Object.keys(ptrs), a = ptrs[ks[0]], b = ptrs[ks[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch && st.view === 'over') st.dist = clamp(st.dist * pinch / d, 12, 60); pinch = d;
+    } else if (st.view === 'walk') {
+      st.yaw += dx * 0.005; if (e.pointerType === 'mouse') st.pitch = clamp(st.pitch + dy * 0.004, -0.6, 0.5);
+    } else {
+      st.az -= dx * 0.006; if (e.pointerType === 'mouse') st.el = clamp(st.el + dy * 0.005, 0.2, 1.35);
+    }
+    req();
+  });
+  function up(e) { if (ptrs[e.pointerId]) { delete ptrs[e.pointerId]; n--; pinch = 0; } }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', function (e) { if (e.ctrlKey && st.view === 'over') { e.preventDefault(); st.dist = clamp(st.dist * (1 + e.deltaY * 0.01), 12, 60); req(); } }, { passive: false });
+
+  // wipe handle
+  var sp = $('split'), drag = false;
+  function setSplit(v) { st.split = clamp(v, 0, 1); sp.style.left = (st.split * 100) + '%'; sp.setAttribute('aria-valuenow', Math.round(st.split * 100)); req(); }
+  sp.addEventListener('pointerdown', function (e) { drag = true; try { sp.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+  sp.addEventListener('pointermove', function (e) { if (!drag) return; var r = stage.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); });
+  sp.addEventListener('pointerup', function () { drag = false; }); sp.addEventListener('pointercancel', function () { drag = false; });
+  sp.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') setSplit(st.split - 0.05); if (e.key === 'ArrowRight') setSplit(st.split + 0.05); });
+
+  if (window.ResizeObserver) new ResizeObserver(size).observe(stage); else window.addEventListener('resize', size);
+  setSplit(st.split); syncPos(); size();
+  window.__sikka = { st: st, req: req, S: S, syncPos: syncPos, setSplit: setSplit };
+
+})();
+</script>
+</body>
+</html>
