@@ -3,222 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sikka Park Jumeirah 2</title>
-<link rel="artifact-thumbnail" href="thumb.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<title>Sikka Park Jumeirah 2</title><link rel="artifact-thumbnail" href="thumb.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Barlow+Condensed:wght@700&family=Figtree:wght@400;500;700&family=Noto+Kufi+Arabic:wght@500&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a proposal read top to bottom. Evidence first (photo scrubber), then the model, then the case and the ask. */
-:root{
-  --bg:#f3f4f7; --surface:#ffffff; --ink:#14213d; --muted:#55607a; --line:#d8dce6;
-  --gold:#b8892b; --gold-ink:#7d5c12; --play:#1f9a94; --navy:#17294d;
-  --display:"Newsreader", Georgia, "Times New Roman", serif;
-  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){ --bg:#0d1526; --surface:#152037; --ink:#eef1f7; --muted:#a6afc5; --line:#2a3854; --gold:#e0b45a; --gold-ink:#e6c074; --play:#49c4bd; --navy:#0a1120; color-scheme:dark; }
-}
-:root[data-theme="dark"]{ --bg:#0d1526; --surface:#152037; --ink:#eef1f7; --muted:#a6afc5; --line:#2a3854; --gold:#e0b45a; --gold-ink:#e6c074; --play:#49c4bd; --navy:#0a1120; color-scheme:dark; }
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(1.9rem,5.2vw,3rem);letter-spacing:-0.01em}
-h2{font-size:clamp(1.4rem,3.4vw,1.9rem)}
-h3{font-family:var(--body);font-size:1rem;font-weight:600}
-p{margin:0}
-a{color:var(--gold-ink)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
-.muted{color:var(--muted)}
-.small{font-size:.85rem}
-header.top{padding:28px 0 8px}
-.hero{display:grid;gap:24px;align-items:start}
-.hero-text{display:flex;flex-direction:column;gap:14px}
-.lede{font-size:1.08rem;max-width:60ch}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
-.fact{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.fact b{font-family:var(--display);font-size:1.45rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
-.fact span{font-size:.82rem;color:var(--muted)}
-section{padding:34px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;max-width:68ch}
+/* Layout idea: one position, three linked views. Overview (the 17 minutes as bands), plan (the whole trail as one continuous lane), and the view from where you stand. */
+:root{--ink:#0b2a3c;--paper:#fbf8f1;--sand:#ecdcc0;--sikka:#2aa39c;--sikka2:#57b8a6;--green:#a9cf9a;--cross:#f2b632;--sea:#6fb7dd;--route:#b9705a;--display:Fraunces,Georgia,serif;--body:Figtree,system-ui,sans-serif;--k:1;--mark:30vw;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+a{color:var(--ink)}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button{font:inherit;color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 0;font-size:.88rem;font-weight:700}
+.top span[lang]{font-family:"Noto Kufi Arabic",sans-serif;font-weight:500;font-size:1.1rem;white-space:nowrap}
+.hero{display:flex;align-items:flex-end;gap:clamp(12px,2.5vw,28px);padding:6px 0 18px}
+.num{font-family:var(--display);font-weight:600;font-size:clamp(6.5rem,17vw,12.5rem);line-height:.78;letter-spacing:-.04em}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,3.3vw,2.5rem);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+.lede{margin:0;max-width:58ch;font-size:.98rem}
+/* overview */
+.over{border-radius:12px 12px 0 0!important}.map{position:relative;border:2px solid var(--ink);border-top:0;border-radius:0 0 12px 12px;overflow:hidden;cursor:pointer;line-height:0}.map svg{display:block;width:100%;height:auto}.map span{position:absolute;font-size:.72rem;font-weight:700;line-height:1.2;background:rgba(251,248,241,.86);padding:1px 6px;border-radius:6px;pointer-events:none}.map .n{right:1.2%;top:6%;background:none;padding:0;font-weight:600}.map .n::after{content:"";display:block;margin:1px auto 0;border:5px solid transparent;border-top:8px solid var(--ink);width:0}
+.over{position:relative;display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.over button{border:0;border-right:2px solid var(--ink);cursor:pointer;text-align:left;padding:8px 10px 10px;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.over button:last-child{border-right:0}
+.over b{font-family:var(--display);font-weight:600;font-size:1.05rem;white-space:nowrap}.over span{font-size:.8rem;font-weight:500;line-height:1.15;margin-top:2px}
+.over em{font-style:normal}.over .sm{display:none}.over i{position:absolute;left:0;will-change:transform;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink);pointer-events:none}
+.over i::after{content:"";position:absolute;left:-5px;top:-2px;border:7px solid transparent;border-top-color:var(--ink)}
+/* view + info */
+.now{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:18px 0 10px;align-items:center}
+.shot{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#223;--p:50%;max-height:46vh;width:100%;margin:0 auto}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shot img{will-change:transform,opacity;backface-visibility:hidden}.shot.snap img{transition:opacity .2s linear}#ib2,#ia2{opacity:0}.shot .aft{clip-path:inset(0 0 0 var(--p))}
+.shot .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff}
+.shot .k{position:absolute;top:50%;left:var(--p);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;pointer-events:none}
+.shot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.tag{position:absolute;top:10px;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ink);color:#fff}.tag.l{left:10px}.tag.r{right:10px;background:#fff;color:var(--ink)}
+.read{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2rem);line-height:1.1;margin:0 0 2px}
+.where{font-weight:700;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.what{margin:0 0 12px;max-width:46ch;min-height:4.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:13px 20px;border-radius:10px;text-decoration:none;border:0;cursor:pointer}
+.ghost{background:none;border:2px solid var(--ink);border-radius:10px;font-weight:700;padding:11px 16px;cursor:pointer}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:9px 12px;font-weight:700;font-size:.9rem;cursor:pointer;border-right:2px solid var(--ink)}.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* the plan: one continuous lane */
+.holder{position:relative;background:#e7dcc6;padding:38px 0 8px;margin-top:6px}
+.strip{--kh:.8}
+.pin{position:absolute;left:var(--mark);top:38px;bottom:8px;width:0;border-left:3px dashed var(--ink);pointer-events:none;z-index:3}
+.pin b{position:absolute;top:-30px;left:-2px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.78rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.scroller{overflow-x:auto;overscroll-behavior-x:contain}
+.strip{position:relative;height:calc(300px*var(--kh,1))}
+.strip>div{position:absolute}
+.ctx{top:0;height:46%;overflow:hidden;font-weight:700;font-size:.9rem;padding:8px 10px;color:var(--ink)}
+.ctx small{display:block;font-weight:400;font-size:.8rem}
+.plots{background:repeating-linear-gradient(90deg,#d9ccb2 0 150px,#e7dcc6 150px 164px)}
+.street{background:#63676d;color:#fff}
+.street.p{background:radial-gradient(circle at 50% 78%,#4d7f3c 0 9px,transparent 10px) 0 0/calc(27px*var(--k)) 100%,#63676d}
+.bay{background:#8fb76a}.bay::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:#4d7f3c}
+.bare{background:#8a6c68;color:#fff}
+.beach{background:#ead9ad}.seab{background:var(--sea)}
+.rt{top:47.5%;height:38%;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;color:#fff;line-height:1;padding-left:30px}
+.rt.p{background:var(--route);border-top:4px solid var(--cross)}
+.zeb{background:repeating-linear-gradient(90deg,#fff 0 12px,#3a3d42 12px 24px)!important}
+.tick{top:87%;height:13%;border-left:2px solid var(--ink);padding:3px 0 0 5px;font-size:.78rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rule{top:87%;height:0;border-top:2px solid var(--ink)}
+.today .p{display:none}.strip:not(.today) .t{display:none}
+.hint{font-size:.85rem;font-weight:700;padding:8px 20px 0;max-width:1180px;margin:0 auto}
+.ask{background:var(--ink);color:#f3f6f8;padding:40px 0 48px;margin-top:26px}
+.ask h2{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 18px}
+.ask ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:a}
+.ask li{counter-increment:a;display:grid;grid-template-columns:54px 1fr;gap:4px 14px;border-top:1px solid #35566b;padding-top:14px}
+.ask li::before{content:counter(a);font-family:var(--display);font-weight:600;font-size:2.6rem;line-height:.9;color:var(--cross);grid-row:span 2}
+.ask li span{color:#c5d3dc;font-size:.95rem}
+.note{font-size:.85rem;color:#52626d;padding:18px 0 34px;max-width:78ch}
+@media (min-width:860px){.map svg{height:290px}.now{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:30px}.ask ol{grid-template-columns:1fr 1fr;gap:18px 40px}}
+@media (max-width:700px){:root{--k:.72;--mark:26vw}.strip{--kh:.66}.lede{display:none}.num{font-size:5.6rem}.hero{padding-bottom:12px}.over span{display:none}.over .lg{display:none}.over .sm{display:inline}.over button{align-items:center}.over button{padding:8px 6px}.over b{font-size:.82rem}.what{min-height:6em}.top span:first-child{font-size:.78rem}}
 
-/* before / after scrubber */
-.scrub{position:relative;border-radius:12px;overflow:hidden;background:#222;aspect-ratio:3/4;width:100%;max-width:520px;margin:0 auto;--p:50%;border:1px solid var(--line)}
-.scrub canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.walkbar{max-width:520px;margin:12px auto 0;display:grid;gap:10px}
-.walkbar .row{flex-wrap:nowrap}
-.walkbar .slider{flex:1;min-width:0}
-.walkcap{font-size:.9rem;min-height:3.1em}
-.walkcap b{display:block}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{padding:6px 10px;min-height:36px;font-size:.85rem}
-.scrub .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
-.scrub .knob{position:absolute;top:50%;left:var(--p);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#14213d;display:grid;place-items:center;font-size:18px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none}
-.scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.tag{position:absolute;top:10px;padding:4px 9px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.04em;background:rgba(13,21,38,.78);color:#fff;pointer-events:none}
-.tag.l{left:10px}.tag.r{right:10px;background:#b8892b;color:#14213d}
-figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;max-width:520px;margin-inline:auto}
-figure{margin:0}
-
-/* 3D stage */
-.stage{position:relative;border-radius:12px;overflow:hidden;background:#cfd9e2;border:1px solid var(--line);aspect-ratio:4/5;max-height:78vh;width:100%}
-.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-.split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;touch-action:none;cursor:ew-resize;display:grid;place-items:center}
-.split::before{content:"";position:absolute;top:0;bottom:0;left:21px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-.split i{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;color:#14213d;display:grid;place-items:center;font-style:normal;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-.zonecap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(13,21,38,.82);color:#fff;border-radius:10px;padding:9px 12px;font-size:.86rem;pointer-events:none}
-.zonecap b{display:block;font-size:.92rem}
-.controls{display:grid;gap:12px;margin-top:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
-button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 13px;min-height:42px;cursor:pointer}
-.seg button{border:0;border-radius:0;border-right:1px solid var(--line)}
-.seg button:last-child{border-right:0}
-button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-button.primary{background:var(--gold);border-color:var(--gold);color:#14213d;font-weight:600}
-.slider{display:grid;gap:4px}
-.slider label{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
-input[type=range].pos{width:100%;accent-color:var(--gold);height:32px}
-.ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
-
-/* plan strip */
-.plan{display:flex;height:46px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.plan div{display:grid;place-items:center;font-size:.8rem;font-weight:600;color:#14213d;min-width:0}
-.route{height:22px;margin-top:3px;border-radius:6px;border:1px solid var(--line);background:repeating-linear-gradient(90deg,#b0705a 0 10px,#a06450 10px 20px);display:grid;place-items:center;font-size:.72rem;color:#fff;letter-spacing:.04em}
-.zones{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-.zones li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
-.zones .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.85rem;color:#14213d}
-.zones small{color:var(--muted);font-variant-numeric:tabular-nums}
-.two{display:grid;gap:22px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.grid{display:grid;gap:12px}
-.card .src{font-size:.78rem;color:var(--muted)}
-.kind{font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);align-self:flex-start}
-.kind.fact{border-color:var(--play);color:var(--play)}
-.kind.est{border-color:var(--gold);color:var(--gold-ink)}
-ol.ask{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:a}
-ol.ask li{counter-increment:a;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--navy);color:#eef1f7;border-radius:10px;padding:14px}
-ol.ask li::before{content:counter(a);font-family:var(--display);font-size:1.6rem;line-height:1;color:#e0b45a}
-ol.ask b{display:block}
-ol.ask span{color:#c3cadb;font-size:.92rem}
-ul.plain{margin:0;padding-left:18px;display:grid;gap:6px}
-svg text{font-family:var(--body)}
-footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
-footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
-@media (min-width:860px){
-  .hero{grid-template-columns:1.05fr .95fr;gap:40px}
-  .stage{aspect-ratio:16/9}
-  .two{grid-template-columns:1fr 1fr}
-  .grid.g2{grid-template-columns:1fr 1fr}
-  .grid.g3{grid-template-columns:repeat(3,1fr)}
-  .zones{grid-template-columns:1fr 1fr}
-  .controls{grid-template-columns:auto 1fr;align-items:end}
-}
+/* proposal sections below the walk */
+.jump{display:flex;flex-wrap:wrap;gap:6px 18px;padding:18px 0 0;font-weight:700;font-size:.92rem}
+.sec{padding:46px 0;border-top:2px solid var(--ink);margin-top:40px}.sec+.sec{margin-top:0}
+.sec h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.1;margin:0 0 10px;max-width:24ch;text-wrap:balance}
+.sec .intro{max-width:62ch;margin:0 0 22px}.sec h3{font-size:1.02rem;margin:0 0 4px}.sec p{margin:0 0 8px}.sec small{font-weight:500}
+.cols{display:grid;gap:22px 34px}.kind{display:inline-block;font-size:.76rem;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--sand);margin-bottom:6px}.kind.f{background:var(--green)}.kind.e{background:var(--cross)}
+.src{font-size:.84rem}.item{border-top:1px solid rgba(11,42,60,.25);padding-top:12px}
+.zl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}.zl li{display:grid;grid-template-columns:18px 1fr;gap:12px}.zl i{width:18px;height:18px;border-radius:5px;margin-top:4px}.zl p{margin:0;font-size:.95rem}
+.bar4{display:flex;height:46px;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.bar4 div{height:100%}.rt4{margin-top:4px;background:var(--route);color:#fff;font-weight:700;font-size:.8rem;text-align:center;padding:5px;border-radius:8px}.ends{display:flex;justify-content:space-between;font-size:.82rem;margin-top:4px}
+.xs{border:2px solid var(--ink);border-radius:12px;padding:14px;background:#fff}.xs svg{width:100%;height:auto;display:block}
+details.m3{margin-top:28px;border:2px solid var(--ink);border-radius:12px;background:#fff}details.m3 summary{cursor:pointer;padding:14px 16px;font-weight:700}details.m3 .in{padding:0 16px 16px}
+.stage{position:relative;border-radius:10px;overflow:hidden;background:#cfd9e2;aspect-ratio:4/5;max-height:78vh;width:100%}.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage .tag{top:10px}.split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;touch-action:none;cursor:ew-resize;display:grid;place-items:center}.split::before{content:"";position:absolute;top:0;bottom:0;left:21px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.split i{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:700}
+.zonecap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(11,42,60,.85);color:#fff;border-radius:10px;padding:9px 12px;font-size:.86rem;pointer-events:none}.zonecap b{display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.ctl button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:8px 12px;min-height:42px;font-weight:700;cursor:pointer}.ctl button[aria-pressed=true],.ctl button.primary{background:var(--ink);color:#fff}
+.sl{margin-top:12px}.sl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700}.sl input{width:100%}
+.open{max-width:74ch;padding-left:1.1em;margin:0}.open li{margin-bottom:9px}
+footer{border-top:2px solid var(--ink);padding:26px 0 46px;font-size:.88rem}footer ul{padding-left:1.1em;margin:8px 0 0}
+@media (min-width:860px){.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:1fr 1fr 1fr}.cols.park{grid-template-columns:1.25fr .75fr}.stage{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">Residents' proposal to Dubai Municipality · Jumeirah 2</p>
-      <h1>Turn the sikka between Street 24A and Street 26A into a children's park</h1>
-      <p class="lede">The lane is paved, walled on both sides and closed to through traffic in practice. Children already play in it every evening. A linear pocket park for children under 8 would give the surrounding villas a safe, shaded play space within a short walk, while keeping a clear route for service and emergency access.</p>
-      <div class="facts">
-        <div class="fact"><b>≈ 500 m²</b><span>72 m long (Google Maps) × about 7 m wide</span></div>
-        <div class="fact"><b>3.5 m</b><span>clear service route kept along one wall</span></div>
-        <div class="fact"><b>Under 8s</b><span>four play zones, plus seating for families</span></div>
-        <div class="fact"><b>AED 0.5–0.8m</b><span>indicative, from DM programme averages</span></div>
-      </div>
-    </div>
-    <figure>
-      <div class="scrub" id="scrub">
-        <canvas id="walkCv" width="810" height="1080" role="img" aria-label="Photorealistic view along the sikka. Left of the handle: the lane today, brick pavers between two boundary walls. Right: the proposed park, with new interlock paving, rubber play surface, trees, shade sails, play equipment, a living wall and a painted scooter lane."></canvas>
-        <span class="tag l">Today</span><span class="tag r">Proposed</span>
-        <div class="bar"></div><div class="knob" aria-hidden="true">↔</div>
-        <input id="scrubRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare today with the proposal">
-      </div>
-      <div class="walkbar">
-        <div class="row">
-          <button id="wplay" class="primary">Walk the lane</button>
-          <div class="slider">
-            <label for="wpos"><span>Position</span><span id="wposOut">3 m from Street 26A</span></label>
-            <input class="pos" id="wpos" type="range" min="0" max="63" step="0.05" value="0" aria-label="Position along the sikka">
-          </div>
-        </div>
-        <p class="walkcap" id="wcap"><b></b><span class="muted"></span></p>
-        <div class="chips" id="wchips" role="group" aria-label="Jump to a zone"></div>
-      </div>
-      <figcaption>Drag across the picture to compare today with the proposal; use the slider or the button to walk 63 m up the lane. The first view is a photograph taken in the sikka in November 2026, with the concept rendered in Blender from the same viewpoint and placed on it. Every further view is computer-generated on both sides: today's lane is rebuilt from the photograph and the measured length. The people in the proposed views are computer-generated figures, not real children. It shows intent, not a construction design.</figcaption>
-    </figure>
-  </div>
-</div></header>
-
-<section id="walk"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Live model</p>
-    <h2>Look around freely, from above, or in the evening</h2>
-    <p class="muted">A simpler real-time model of the same design. Drag the scene to look in any direction, switch to the overview or to evening lighting, and drag the white handle to wipe between today and the proposal.</p>
-  </div>
-  <div class="stage" id="stage">
-    <canvas id="gl" aria-label="Interactive 3D model of the sikka"></canvas>
-    <span class="tag l">Today</span><span class="tag r">Proposed</span>
-    <div class="split" id="split" role="slider" aria-label="Wipe between today and proposed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" tabindex="0"><i>↔</i></div>
-    <div class="zonecap" id="zonecap"><b>Gateway</b><span></span></div>
-  </div>
-  <div class="controls">
-    <div class="row">
-      <div class="seg" role="group" aria-label="View">
-        <button id="vWalk" aria-pressed="true">Walk</button><button id="vOver" aria-pressed="false">Overview</button>
-      </div>
-      <div class="seg" role="group" aria-label="Time of day">
-        <button id="tDay" aria-pressed="true">Day</button><button id="tEve" aria-pressed="false">Evening</button>
-      </div>
-      <button id="tour" class="primary">Play walk-through</button>
-    </div>
-    <div class="slider">
-      <label for="pos"><span>Position along the sikka</span><span id="posOut">4 m</span></label>
-      <input class="pos" id="pos" type="range" min="2" max="70" step="0.5" value="4">
-      <div class="ends"><span>Street 26A</span><span>Street 24A</span></div>
-    </div>
-  </div>
-  <div class="row" id="chips" style="margin-top:12px" role="group" aria-label="Jump to a zone"></div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">The design</p>
-    <h2>Half the width becomes play space. The other half stays a clear route.</h2>
-    <p class="muted">Play equipment sits in a 3.5 m strip along the hedge-side wall. The remaining 3.5 m is relaid in new interlock pavers, gains a painted scooter and cycle lane for children, and stays free of fixed objects.</p>
-  </div>
-  <div class="two">
-    <div>
-      <div class="plan" aria-hidden="true">
-        <div style="width:7.5%;background:#86b35f"></div><div style="width:20%;background:#57b8b2">1</div><div style="width:5%;background:#86b35f"></div>
-        <div style="width:22.5%;background:#ee8f76">2</div><div style="width:5%;background:#86b35f"></div><div style="width:15%;background:#78a6d6">3</div>
-        <div style="width:5%;background:#86b35f"></div><div style="width:12.5%;background:#d9b77c">4</div><div style="width:7.5%;background:#86b35f"></div>
-      </div>
-      <div class="route">3.5 M CLEAR ROUTE · NEW INTERLOCK · SCOOTER LANE</div>
-      <div class="ends" style="margin-top:4px"><span>Street 26A · 0 m</span><span>72 m · Street 24A</span></div>
-      <ul class="zones">
-        <li><span class="n" style="background:#57b8b2">1</span><div><h3>Toddler garden <small>· 14 m</small></h3><p class="small muted">Rubber and grass mounds, play house, low slide and spring riders for ages 1 to 4, under a shade sail.</p></div></li>
-        <li><span class="n" style="background:#ee8f76">2</span><div><h3>Junior play <small>· 16 m</small></h3><p class="small muted">Low swings with a basket seat, and a low play tower with net and slide for ages 4 to 8, shaded by trees.</p></div></li>
-        <li><span class="n" style="background:#78a6d6">3</span><div><h3>Games court <small>· 11 m</small></h3><p class="small muted">Hopscotch, in-ground trampolines, stepping pods and a balance beam.</p></div></li>
-        <li><span class="n" style="background:#d9b77c">4</span><div><h3>Family majlis <small>· 9 m</small></h3><p class="small muted">Pergola, benches and a table so parents and grandparents can sit within sight of the children.</p></div></li>
-        <li><span class="n" style="background:#86b35f">·</span><div><h3>Gateways and green bays</h3><p class="small muted">Removable bollards, date palms and a name totem at each street. Lawn bays with three ghaf trees each between zones, 21 trees in all. Drinking fountain, bins, scooter hoops.</p></div></li>
-        <li><span class="n" style="background:#4f8a3c;color:#fff">❧</span><div><h3>Planting</h3><p class="small muted">Five planted arches span the lane with 4.6 m clear beneath. Climbers on trellis cover most of the long wall, with mural panels between. Shrub beds run along the hedge-side wall, with bougainvillea on the wall tops and vines over the pergola. We recommend native, low-water species on drip irrigation.</p></div></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Cross-section</h3>
-      <svg viewBox="0 0 320 196" role="img" aria-label="Cross-section: 3.5 metre play strip under a shade sail on the left, 3.5 metre clear route on the right, between two boundary walls" style="width:100%;height:auto">
+<div class="wrap">
+  <div class="top"><span>Residents' proposal to Dubai Municipality, Jumeira Second</span><span lang="ar" dir="rtl">من السكة إلى البحر</span></div>
+  <header class="hero">
+    <div class="num" aria-hidden="true">17</div>
+    <div><h1 aria-label="17 minutes on foot from Al Wasl Road to the sea. It starts with one sikka.">minutes on foot from Al Wasl Road to the sea. It starts with one sikka.</h1>
+    <p class="lede">Turn the sikka between Street 24A and Street 26A into a children's park, the first link of the Sikka to Sea trail. The whole route is drawn below as one lane.</p></div>
+  </header>
+  <div class="over" id="over" role="group" aria-label="The trail, minute by minute"><i id="oi" aria-hidden="true"></i></div>
+  <div class="map" id="map"><svg id="mp" viewBox="0 0 1160 390" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the route from Al Wasl Road to Jumeirah Public Beach, drawn to scale"><rect width="1160" height="390" fill="#f3ead8"/><path d="M1219 -468L1205 -354L1130 -360L1100 -338L1048 181L1134 189L1143 186L1124 130L1122 67L1217 -223L1225 -299L1228 -397L1238 -462L1219 -468Z" fill="#ead9ad"/><path d="M1122 736L1165 667L1184 654L1202 669L1173 608L1028 583L1002 516L1008 445L1060 361L1084 323L1128 306L1211 318L1197 516L1245 628L1245 656L1267 657L1212 483L1233 294L1323 246L1315 227L1222 284L1193 261L1204 208L1143 186L1124 130L1122 68L1217 -223L1239 -462L1470 -463L1470 736Z" fill="#9fd0ea"/><path d="M938 116L940 118L951 110L949 108L961 98L957 94L961 91L957 86L960 84L951 73L948 75L944 71L940 75L937 71L921 83L925 89L920 93L922 97L918 100L928 112L930 110L936 117ZM951 180L936 178L939 160L949 161L948 164L953 164ZM418 282L408 281L408 263L410 264L412 252L427 255L427 260L431 261L431 266L436 267L433 283L428 282L429 271L419 273ZM-7 307L-5 270L21 271L19 308ZM-7 307L-8 331L-3 331L-2 307ZM853 81L856 55L834 53L831 79ZM92 328L78 326L78 331L71 330L70 341L76 341L75 349L87 348ZM89 368L86 367L86 362L74 361L74 368L67 368L67 375L70 375L70 379L76 380L76 383L87 384ZM580 164L536 159L543 95L586 99ZM1027 145L1011 144L1013 129L1029 130ZM1002 149L986 147L987 132L1003 133ZM999 169L983 167L985 152L1001 154ZM1027 172L1011 171L1012 155L1028 157ZM1035 89L1019 87L1020 72L1036 73ZM1032 120L1016 119L1018 104L1034 106ZM1004 117L988 116L990 101L1006 102ZM1036 65L1020 64L1021 49L1038 50ZM1007 85L991 84L992 69L1008 70ZM1009 64L993 62L994 47L1010 48ZM1011 31L995 30L997 15L1013 16ZM966 58L951 57L952 40L968 41ZM967 27L952 26L953 13L968 14ZM935 54L920 53L921 37L927 38L927 35L937 36ZM939 26L923 24L925 9L941 11ZM421 222L419 230L412 229L413 221ZM440 228L438 244L432 243L433 239L428 239L429 232L433 232L434 228ZM433 201L432 209L438 209L437 217L414 215L415 200ZM449 179L444 220L441 220L446 179ZM430 181L430 176L446 179L445 183ZM437 182L435 194L423 192L425 185L422 184L422 180ZM438 161L437 173L425 172L426 164L422 163L423 159ZM455 144L426 141L426 137L455 140ZM444 143L453 144L452 151L443 150ZM443 153L423 151L426 141L444 143ZM461 160L460 174L448 172L450 159ZM433 97L427 99L425 96L423 98L421 96L432 87L434 89L429 93ZM452 90L450 104L439 102L436 104L436 115L423 114L424 99L434 97L437 88ZM460 118L468 129L455 138L451 132L439 136L430 125L441 117L447 125L451 125ZM480 106L476 120L466 119L465 106L454 106L457 92L470 93L469 99L473 106ZM255 341L246 341L246 335L256 336ZM249 311L248 332L236 331L236 325L233 324L234 312ZM255 315L269 317L270 331L265 330L265 334L253 333ZM255 346L266 347L266 354L270 354L268 366L253 367ZM249 346L247 367L233 364L232 351L236 352L237 345ZM312 285L311 295L305 294L304 302L298 301L300 284ZM326 288L344 290L340 326L322 323ZM329 238L328 247L313 245L314 236ZM357 240L356 250L341 248L342 239ZM350 253L349 262L340 261L341 252ZM350 271L348 286L339 284L341 270ZM328 252L326 266L317 265L315 256L318 257L319 251ZM326 270L324 284L315 283L316 269ZM316 341L322 346L321 348L326 351L315 366L303 360ZM197 366L180 364L181 347L184 344L195 345L195 350L203 350L202 358L198 357ZM188 307L197 309L197 311L205 312L204 316L207 317L206 323L200 323L199 330L185 328ZM173 308L172 329L158 329L158 322L152 322L152 315L155 316L155 311L162 311L162 308ZM174 344L173 365L162 364L162 360L153 360L153 350L159 350L159 343ZM339 244L338 260L331 259L333 244ZM119 343L113 343L112 351L101 349L102 345L98 344L101 328L111 329L110 332L117 333L117 337L120 338ZM112 366L112 374L118 374L114 388L96 387L98 371L100 371L101 365ZM177 249L162 252L159 238L177 236ZM175 266L177 279L160 282L157 268L163 266L164 270L170 269ZM204 242L207 257L190 260L189 244ZM205 287L199 288L198 285L186 287L184 275L202 271ZM260 196L258 215L245 213L247 202L243 201L244 195L251 196L252 192ZM254 222L253 240L249 239L249 243L245 243L246 238L237 238L238 232L242 232L241 221ZM286 196L285 202L282 202L282 213L268 212L270 194ZM264 237L266 221L277 222L276 228L280 228L279 238ZM277 274L277 280L274 280L274 290L266 290L265 294L260 294L262 273ZM251 271L250 287L237 288L238 277L235 277L235 270ZM208 343L194 341L195 331L209 333ZM126 245L109 247L107 234L123 230ZM93 269L78 273L75 257L93 253L95 264L92 265ZM121 263L125 278L113 279L110 276L110 279L106 280L103 267ZM94 299L76 302L73 287L92 286ZM120 294L123 309L117 310L117 306L106 310L105 296ZM518 127L515 148L503 147L504 132L510 133L510 127ZM520 103L518 118L505 116L507 102ZM587 44L585 62L568 60L570 42ZM508 18L505 44L499 44L498 47L493 47L495 29L486 29L485 46L469 45L473 12L488 13L487 17L493 18L493 12L503 13L503 18ZM468 26L466 50L458 47L461 42L463 26ZM466 5L465 13L460 13L461 22L454 24L436 21L439 10L433 10L434 1L447 4L448 0ZM362 12L384 14L383 26L361 23ZM372 33L369 57L348 51L350 35L343 34L344 28ZM359 63L379 65L377 91L356 89L357 81L355 81L356 70L358 70ZM347 90L364 92L361 111L344 109ZM339 135L338 151L328 150L330 134ZM342 114L340 129L331 128L332 113ZM355 113L364 114L362 129L353 126ZM353 137L362 138L360 153L351 152ZM351 155L360 155L359 171L349 170ZM328 152L338 153L336 168L327 167ZM336 176L334 191L324 190L326 175ZM349 177L358 178L357 193L347 192ZM333 196L332 206L317 204L318 195ZM362 200L360 209L345 207L346 198ZM735 119L753 121L752 138L733 135ZM725 150L724 167L714 166L716 150ZM719 124L729 125L727 145L717 144ZM700 124L712 125L710 139L704 138L704 142L698 141ZM698 145L710 146L708 164L696 162ZM680 145L692 146L689 165L677 163ZM695 121L693 143L667 140L669 118ZM662 112L659 137L641 135L642 127L650 128L652 111ZM621 108L638 110L637 120L629 122L628 135L618 133ZM597 107L595 128L585 127L588 106ZM614 111L612 131L602 130L604 110ZM559 17L572 18L571 29L577 29L577 36L558 34ZM518 12L551 17L548 37L515 33ZM733 139L752 141L749 157L731 155ZM616 142L613 151L617 158L629 156L636 161L640 145ZM524 128L536 130L533 150L521 149ZM526 104L538 105L536 121L524 120ZM796 67L794 82L787 81L788 75L780 74L781 65ZM832 52L829 87L813 85L816 51ZM841 130L840 145L825 143L826 129ZM816 133L815 144L799 142L800 131ZM813 156L812 168L797 166L798 154ZM838 162L836 176L821 174L823 160ZM641 47L641 51L650 52L647 61L642 60L641 67L633 66L636 46ZM676 39L675 47L658 45L661 25L666 25L666 30L670 32L670 39ZM671 53L669 68L661 68L662 62L655 61L656 51ZM693 41L691 52L676 50L678 39ZM711 56L710 73L702 72L702 66L696 65L697 59L690 59L690 64L683 63L682 70L674 69L676 53ZM733 61L732 70L726 69L725 76L716 75L718 59ZM729 44L736 45L735 54L719 51L721 35L730 36ZM753 61L751 77L744 76L745 70L737 69L739 60ZM775 64L774 73L768 72L767 79L758 78L761 61ZM966 122L965 128L958 127L956 144L917 139L919 127L955 133L957 121ZM947 57L937 56L939 34L950 35Z" fill="#e3d6bd"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M1054 -338L1084 -332L1030 272L1014 280M1063 -74L927 -86M-7 361L26 381M30 315L-12 342M-238 351L-7 361M921 842L903 830L938 491L955 273M685 595L352 563M642 1045L696 488M870 722L841 703L875 303L871 295M356 521L318 924M153 66L235 71M875 240L885 217L934 -336L929 -344M770 -635L708 3M867 141L856 163L842 388L847 409M43 431L54 421L92 -269M1000 -177L969 204L1036 213M479 249L765 275M367 430L437 -276M486 166L774 195M213 417L252 -202M416 -59L508 -50M296 219L387 229M750 -1397L606 86M871 96L850 110M429 -184L182 -207L172 -200M337 -193L273 450M781 103L756 348L738 356L476 328L473 324M625 -101L423 -122M300 181L229 175M292 261L224 254M287 310L138 298M320 -17L411 -7M1041 299L1014 280M1106 277L1054 280L1041 299L1049 331L1072 360M1009 340L1013 355L996 456L997 543M-12 342L-236 330M787 6L800 20L868 25M968 155L914 144L912 140M892 148L912 138L915 68L902 63M918 72L930 67L977 72M-177 263L-45 273M872 282L890 268M790 -1L775 10L617 -5M172 -200L134 414L147 419L276 417M473 324L494 74M850 -610L790 -1M850 110L404 66M850 110L869 129M-48 320L-28 -41L-31 -46M729 -216L891 -200M1036 213L1175 226L1195 219M939 -210L1000 -207L1005 -233M1014 280L890 268M890 268L874 250M2 -128L17 -120L50 -111L34 74L21 79L-34 76M-12 342L-5 245M905 -249L895 -232L867 71L873 79M927 -86L915 -101M912 -77L927 -86M972 206L963 220L961 235M42 190L34 228L17 554L21 570" stroke-width="7"/><path d="M843 441L754 441L577 461L374 463M50 486L350 486M230 471L109 477M375 487L399 481L576 475L746 453M855 453L938 -433M855 294L847 409M3 1188L20 769L39 485M746 453L792 450M34 341L28 447M28 447L0 882L-7 1078M43 431L75 -125M109 477L50 479M60 -106L34 341M934 -553L855 294" stroke-width="13"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M36 319L58 319L136 326L137 297L221 304L287 310L296 223L387 229L404 66L850 110L860 119L889 92L905 93L917 72L977 73L972 121L1044 128L1081 123" stroke="#0b2a3c" stroke-width="15" opacity=".0"/><path d="M36 319L58 319L136 326L137 297L137 297" stroke="#c9b48c" stroke-width="9"/><path d="M137 297L221 304" stroke="#2aa39c" stroke-width="15"/><path d="M221 304L221 304L287 310" stroke="#57b8a6" stroke-width="15"/><path d="M287 310L287 310L296 223L387 229L404 66L850 110" stroke="#6fae5c" stroke-width="9"/><path d="M850 110L850 110L860 119" stroke="#f2b632" stroke-width="9"/><path d="M860 119L860 119L889 92L905 93L917 72L977 73L972 121L1044 128L1081 123" stroke="#3f97c6" stroke-width="9"/></g><circle id="md" r="13" fill="#0b2a3c" stroke="#fff" stroke-width="5"/></svg><span style="left:1.2%;top:6%">Al Wasl Road</span><span style="left:9%;bottom:5%">Pilot sikka</span><span style="left:73%;top:6%">Jumeirah St</span><span style="right:1.2%;bottom:6%">Beach</span><span class="n" aria-hidden="true">N</span></div>
+</div>
+<p class="hint">The map shows the real route, to scale. The lane below is the same route drawn straight, with the two sikkas enlarged. Scroll the lane or tap the map.</p>
+<div class="holder"><div class="pin" aria-hidden="true"><b>You are here</b></div>
+  <div class="scroller" id="sc" tabindex="0" aria-label="Plan of the whole trail as one lane, from Al Wasl Road to Jumeirah Public Beach"><div class="strip" id="strip"></div></div>
+</div>
+<div class="wrap">
+  <section class="now">
+    <div class="shot" id="shot"><img id="ib" alt=""><img id="ib2" alt="" aria-hidden="true"><img id="ia" class="aft" alt=""><img id="ia2" class="aft" alt="" aria-hidden="true"><span class="tag l" id="tl">Today</span><span class="tag r" id="tr">Proposed</span><span class="bar" id="sb"></span><span class="k" id="sk" aria-hidden="true">↔</span><input id="rng" type="range" min="0" max="100" value="50" aria-label="Slide to compare today with the proposal"></div>
+    <div aria-live="polite"><p class="read" id="rd"></p><p class="where" id="wh"></p><p class="what" id="wt"></p>
+      <div class="row"><a class="btn" href="#ask">See the four decisions</a><button class="ghost" id="walk">Walk the trail</button>
+      <div class="seg" role="group" aria-label="Show"><button id="mT" aria-pressed="false">Today</button><button id="mS" aria-pressed="true">Split</button><button id="mP" aria-pressed="false">Proposed</button></div></div></div>
+  </section>
+</div>
+<div class="wrap"><nav class="jump" aria-label="Sections"><a href="#park">The park</a><a href="#why">Why it fits</a><a href="#safeguards">Safeguards</a><a href="#cost">Cost</a><a href="#ask">Four decisions</a><a href="#open">Open items</a></nav></div>
+<section class="sec" id="park"><div class="wrap">
+  <h2>Half the width becomes play space. The other half stays a clear route.</h2>
+  <p class="intro">Play equipment sits in a 3.5 m strip along the hedge-side wall. The remaining 3.5 m is relaid in new interlock pavers, gains a painted scooter and cycle lane for children, and stays free of fixed objects. The lane is 72 m long, about 500 m² in all. <a href="https://www.google.com/maps/search/?api=1&amp;query=25.206109%2C55.251628">Open the location in Google Maps</a> (25.206109, 55.251628, midpoint of the lane, approximate).</p>
+  <div class="cols park"><div>
+    <div class="bar4" aria-hidden="true"><div style="width:7.5%;background:#86b35f"></div><div style="width:20%;background:#2aa39c"></div><div style="width:5%;background:#86b35f"></div><div style="width:22.5%;background:#ef8f73"></div><div style="width:5%;background:#86b35f"></div><div style="width:15%;background:#7fb0e0"></div><div style="width:5%;background:#86b35f"></div><div style="width:12.5%;background:#dcbb82"></div><div style="width:7.5%;background:#86b35f"></div></div>
+    <div class="rt4">3.5 m clear route, new interlock, scooter lane</div>
+    <div class="ends"><span>Street 26A, 0 m</span><span>72 m, Street 24A</span></div>
+    <ul class="zl">
+      <li><i style="background:#2aa39c"></i><div><h3>Toddler garden <small>14 m</small></h3><p>Rubber and grass mounds, play house, low slide and spring riders for ages 1 to 4, under a shade sail.</p></div></li>
+      <li><i style="background:#ef8f73"></i><div><h3>Junior play <small>16 m</small></h3><p>Low swings with a basket seat, and a low play tower with net and slide for ages 4 to 8, shaded by trees.</p></div></li>
+      <li><i style="background:#7fb0e0"></i><div><h3>Games court <small>11 m</small></h3><p>Hopscotch, in-ground trampolines, stepping pods and a balance beam.</p></div></li>
+      <li><i style="background:#dcbb82"></i><div><h3>Family majlis <small>9 m</small></h3><p>Pergola, benches and a table so parents and grandparents can sit within sight of the children.</p></div></li>
+      <li><i style="background:#86b35f"></i><div><h3>Gateways, green bays and planting</h3><p>Removable bollards, date palms and a name totem at each street. Lawn bays with ghaf trees between zones, 21 trees in all. Five planted arches span the lane with 4.6 m clear beneath. Climbers and mural panels on the long wall. We recommend native, low-water species on drip irrigation.</p></div></li>
+    </ul></div>
+    <div class="xs"><h3>Cross-section</h3><svg viewBox="0 0 320 196" role="img" aria-label="Cross-section: 3.5 metre play strip under a shade sail on the left, 3.5 metre clear route on the right, between two boundary walls" style="width:100%;height:auto">
         <rect x="54" y="88" width="6" height="62" fill="#c9c6bd"/><rect x="256" y="69" width="6" height="81" fill="#c2b996"/>
-        <rect x="60" y="146" width="98" height="5" fill="#1f9a94"/><rect x="158" y="146" width="98" height="5" fill="#b0705a"/>
+        <rect x="60" y="146" width="98" height="5" fill="#2aa39c"/><rect x="158" y="146" width="98" height="5" fill="#b9705a"/>
         <line x1="20" y1="151" x2="300" y2="151" stroke="currentColor" stroke-width="1"/>
         <line x1="64" y1="151" x2="64" y2="24" stroke="currentColor" stroke-width="2.5"/><line x1="160" y1="151" x2="160" y2="48" stroke="currentColor" stroke-width="2.5"/>
-        <path d="M64 27 Q112 46 160 51" fill="none" stroke="#b8892b" stroke-width="4"/>
+        <path d="M64 27 Q112 46 160 51" fill="none" stroke="#b9705a" stroke-width="4"/>
         <circle cx="100" cy="124" r="5" fill="currentColor"/><line x1="100" y1="129" x2="100" y2="146" stroke="currentColor" stroke-width="3"/>
         <rect x="118" y="120" width="26" height="4" fill="#e8694a"/><line x1="121" y1="124" x2="121" y2="146" stroke="currentColor"/><line x1="141" y1="124" x2="141" y2="146" stroke="currentColor"/>
         <circle cx="206" cy="108" r="6" fill="currentColor"/><line x1="206" y1="114" x2="206" y2="146" stroke="currentColor" stroke-width="4"/>
@@ -227,77 +150,59 @@ footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
           <line x1="60" y1="168" x2="158" y2="168" stroke="currentColor"/><line x1="158" y1="168" x2="256" y2="168" stroke="currentColor"/>
           <line x1="60" y1="163" x2="60" y2="173" stroke="currentColor"/><line x1="158" y1="163" x2="158" y2="173" stroke="currentColor"/><line x1="256" y1="163" x2="256" y2="173" stroke="currentColor"/>
           <text x="109" y="184">3.5 m play strip</text><text x="207" y="184">3.5 m clear route</text>
-          <text x="112" y="18" fill="#b8892b" style="fill:var(--gold-ink)">shade sail, 3.5–4.4 m</text>
+          <text x="112" y="18" fill="#b9705a" >shade sail, 3.5–4.4 m</text>
           <text x="284" y="64" text-anchor="start" font-size="9">2.9 m</text><text x="36" y="104" font-size="9">2.2 m</text>
         </g>
-      </svg>
-      <p class="small muted">Wall heights and lane width are estimates from photographs and need a site survey.</p>
-    </div>
+      </svg><p class="src">Wall heights and lane width are estimates from photographs and need a site survey.</p></div>
+  </div>
+  <details class="m3" id="m3"><summary>Explore the park in live 3D: look around, see it from above, or in the evening</summary><div class="in">
+    <div class="stage" id="stage"><canvas id="gl" aria-label="Interactive 3D model of the sikka"></canvas><span class="tag l">Today</span><span class="tag r">Proposed</span>
+      <div class="split" id="split" role="slider" aria-label="Wipe between today and proposed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" tabindex="0"><i>↔</i></div>
+      <div class="zonecap" id="zonecap"><b>Loading the model</b><span></span></div></div>
+    <div class="ctl"><button id="vWalk" aria-pressed="true">Walk</button><button id="vOver" aria-pressed="false">From above</button><button id="tDay" aria-pressed="true">Day</button><button id="tEve" aria-pressed="false">Evening</button><button id="tour" class="primary">Play walk-through</button></div>
+    <div class="sl"><label for="pos"><span>Position along the sikka</span><span id="posOut">4 m</span></label><input id="pos" type="range" min="2" max="70" step="0.5" value="4"><div class="ends"><span>Street 26A</span><span>Street 24A</span></div></div>
+    <div class="ctl" id="chips" role="group" aria-label="Jump to a zone"></div>
+    <p class="src">A simplified real-time model. Drag the scene to look around; drag the white handle to compare today with the proposal.</p>
+  </div></details>
+</div></section>
+<section class="sec" id="why"><div class="wrap">
+  <h2>It applies the Municipality's own park and walking programmes to a site that needs no land</h2>
+  <div class="cols c2"><div class="item"><span class="kind f">Published fact</span><h3>35 new parks planned for 2026</h3><p>Dubai Municipality announced 35 parks across 23 residential communities this year: more than 340,000 m² for AED 348 million.</p><p class="src">Source: <a href="https://www.thenationalnews.com/news/uae/2026/04/05/dubai-to-open-35-parks-this-year/">The National, 5 April 2026</a></p></div><div class="item"><span class="kind f">Published fact</span><h3>310 new parks by 2040</h3><p>The Municipality's stated target to 2040 is 310 new parks and upgrades to more than 220 existing ones.</p><p class="src">Source: <a href="https://www.thenationalnews.com/news/uae/2026/04/05/dubai-to-open-35-parks-this-year/">The National, 5 April 2026</a></p></div><div class="item"><span class="kind f">Published fact</span><h3>Parks within a 150 m walk</h3><p>Dubai's new planning model for Madinat Latifa and Al Yalayis places green space within 150 m of homes, in support of the Year of the Family.</p><p class="src">Source: <a href="https://gulfnews.com/uae/environment/sheikh-hamdan-announces-152-new-dubai-parks-33km-of-cycling-tracks-1.500372870">Gulf News</a></p></div><div class="item"><span class="kind f">Published fact</span><h3>Unfenced family parks are an existing format</h3><p>The Municipality opened a 10,500 m² unfenced family park in Al Aweer II in January 2025, with children's play areas and tracks.</p><p class="src">Source: <a href="https://www.mediaoffice.ae/en/news/2025/january/23-01/dubai-municipality-unveils-an-unfenced-family-park-in-al-aweer-ii">Dubai Media Office</a></p></div><div class="item"><span class="kind f">Published fact</span><h3>Dubai Walk: 6,500 km of walkways across 160 areas</h3><p>Approved in December 2024. It names Jumeirah Street as one of four streets to become pedestrian-friendly boulevards, and aims to raise walking and soft mobility from 13% to 25% of trips by 2040.</p><p class="src">Sources: <a href="https://mediaoffice.ae/en/news/2024/december/07-12/dubai-walk">Dubai Media Office</a>, <a href="https://gulftoday.ae/news/2024/12/08/dubai-walk-master-plan-to-link-major-landmarks">Gulf Today</a>, <a href="https://gulfnews.com/uae/government/video-sheikh-mohammed-launches-dubai-walk-project-to-transform-city-mobility-1.1733569252965">Gulf News</a></p></div><div class="item"><span class="kind f">Published fact</span><h3>Super Block: pedestrian-first neighbourhoods</h3><p>Approved in February 2025 for Al Karama, Al Fahidi, Abu Hail and Al Quoz Creative Zone. Jumeira Second is not on that list.</p><p class="src">Source: <a href="https://www.khaleejtimes.com/uae/environment/dubai-announces-plan-to-turn-key-residential-areas-into-car-free-zones">Khaleej Times, 6 February 2025</a></p></div></div>
+  <div class="item" style="margin-top:24px"><span class="kind">Our argument</span><ul class="open">
+    <li>Jumeirah 2 is an established villa district with little vacant land. The sikka is already public, already paved and already walled, so a park here needs no land acquisition.</li>
+    <li>Demand is visible. The photograph was taken on an ordinary evening; children were already using the lane for scooters and running.</li>
+    <li>The trail gives Dubai Walk a resident-backed route in an older villa district, ending on the boulevard it already plans. It can be built link by link, and each link is useful by itself.</li>
+    <li>The same template could be repeated in other sikkas across older districts, at small unit cost.</li></ul></div>
+</div></section>
+<section class="sec" id="safeguards"><div class="wrap">
+  <h2>Access, utilities and neighbours</h2>
+  <div class="cols c3">
+    <div class="item"><h3>Service and emergency access</h3><p>A 3.5 m route runs the full length with no fixed objects. Bollards at both ends are removable. Shade posts stand outside the route.</p></div>
+    <div class="item"><h3>Utilities</h3><p>The route is relaid in new interlock on a sand bed, which can be lifted and relaid for utility work, so chambers remain reachable. One cover in the photographs is marked E.T.C., which indicates a telecom chamber. Rubber surfacing is laid in panels that can be lifted and relaid.</p></div>
+    <div class="item"><h3>Neighbours</h3><p>Equipment is sized for under-8s, so the park does not draw older groups. No ball courts and no amplified sound. Nothing rises above the walls except shade sails, arches and trees, so there is no overlooking. Lights are warm, shielded and can dim at a set hour.</p></div>
   </div>
 </div></section>
-
-<section><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Why it fits</p>
-    <h2>The proposal applies Dubai Municipality's own park programme to a site that needs no land</h2>
-  </div>
-  <div class="grid g2">
-    <div class="card"><span class="kind fact">Published fact</span><h3>35 new parks planned for 2026</h3><p class="small">Dubai Municipality announced 35 parks across 23 residential communities this year: more than 340,000 m² for AED 348 million.</p><p class="src">Source: <a href="https://www.thenationalnews.com/news/uae/2026/04/05/dubai-to-open-35-parks-this-year/">The National, 5 April 2026</a></p></div>
-    <div class="card"><span class="kind fact">Published fact</span><h3>310 new parks by 2040</h3><p class="small">The Municipality's stated target to 2040 is 310 new parks and upgrades to more than 220 existing ones.</p><p class="src">Source: <a href="https://www.thenationalnews.com/news/uae/2026/04/05/dubai-to-open-35-parks-this-year/">The National, 5 April 2026</a></p></div>
-    <div class="card"><span class="kind fact">Published fact</span><h3>Parks within a 150 m walk</h3><p class="small">Dubai's new planning model for Madinat Latifa and Al Yalayis places green space within 150 m of homes, in support of the Year of the Family.</p><p class="src">Source: <a href="https://gulfnews.com/uae/environment/sheikh-hamdan-announces-152-new-dubai-parks-33km-of-cycling-tracks-1.500372870">Gulf News</a></p></div>
-    <div class="card"><span class="kind fact">Published fact</span><h3>Unfenced family parks are an existing format</h3><p class="small">The Municipality opened a 10,500 m² unfenced family park in Al Aweer II in January 2025, with children's play areas and tracks.</p><p class="src">Source: <a href="https://www.mediaoffice.ae/en/news/2025/january/23-01/dubai-municipality-unveils-an-unfenced-family-park-in-al-aweer-ii">Dubai Media Office</a></p></div>
-  </div>
-  <div class="card" style="margin-top:12px"><span class="kind">Our argument</span>
-    <ul class="plain small">
-      <li>Jumeirah 2 is an established villa district with little vacant land. The sikka is already public, already paved and already walled, so a park here needs no land acquisition.</li>
-      <li>Demand is visible. The photograph was taken on an ordinary evening; children were already using the lane for scooters and running.</li>
-      <li>On satellite imagery the same lane appears to continue west from Street 24A to Street 22A. That could be a second phase.</li>
-      <li>The same template could be repeated in other sikkas across older districts, at small unit cost.</li>
-    </ul>
+<section class="sec" id="cost"><div class="wrap">
+  <h2>Start with a reversible pilot</h2>
+  <div class="cols c2">
+    <div class="item"><span class="kind e">Estimate</span><h3>Indicative cost: AED 0.5 to 0.8 million</h3><p>The 2026 programme averages about AED 1,020 per m² (AED 348 million ÷ 340,000 m²). At about 500 m² that is roughly AED 0.5 million. Small sites carry more equipment and shade per square metre, so we allow up to 1.5 times that figure. This is an order of magnitude, not a quotation.</p></div>
+    <div class="item"><span class="kind">Recommendation</span><h3>Two phases</h3><p><b>Pilot, about 90 days:</b> removable bollards, scooter lane and games painted on the existing pavers, planters, movable seating. Fully reversible.</p><p><b>Permanent works:</b> new interlock on the route, rubber surfacing, shade sails, equipment, trees, lighting and mural, informed by how the pilot is used.</p></div>
   </div>
 </div></section>
-
-<section><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">What stays protected</p>
-    <h2>Access, utilities and neighbours</h2>
-  </div>
-  <div class="grid g3">
-    <div class="card"><h3>Service and emergency access</h3><p class="small">A 3.5 m route runs the full length with no fixed objects. Bollards at both ends are removable. Shade posts stand outside the route.</p></div>
-    <div class="card"><h3>Utilities</h3><p class="small">The route is relaid in new interlock on a sand bed, which can be lifted and relaid for utility work, so chambers remain reachable. One cover in the photographs is marked E.T.C., which indicates a telecom chamber. Rubber surfacing is laid in panels that can be lifted and relaid.</p></div>
-    <div class="card"><h3>Neighbours</h3><p class="small">Equipment is sized for under-8s, so the park does not draw older groups. No ball courts and no amplified sound. Nothing rises above the walls except shade sails, arches and trees, so there is no overlooking. Lights are warm, shielded and can dim at a set hour.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Cost and delivery</p>
-    <h2>Start with a reversible pilot</h2>
-  </div>
-  <div class="grid g2">
-    <div class="card"><span class="kind est">Estimate</span><h3>Indicative cost: AED 0.5 to 0.8 million</h3><p class="small">The 2026 programme averages about AED 1,020 per m² (AED 348 million ÷ 340,000 m²). At about 500 m² that is roughly AED 0.5 million. Small sites carry more equipment and shade per square metre, so we allow up to 1.5 times that figure. This is an order of magnitude, not a quotation.</p></div>
-    <div class="card"><span class="kind">Recommendation</span><h3>Two phases</h3><ul class="plain small"><li><b>Pilot, about 90 days:</b> removable bollards, scooter lane and games painted on the existing pavers, planters, movable seating. Fully reversible.</li><li><b>Permanent works:</b> new interlock on the route, rubber surfacing, shade sails, equipment, trees, lighting and mural, informed by how the pilot is used.</li></ul></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">The ask</p>
-    <h2>Three decisions we are requesting</h2>
-  </div>
-  <ol class="ask">
-    <li><div><b>A site visit with the Public Facilities Agency</b><span>To walk the lane with residents and confirm it is suitable.</span></div></li>
-    <li><div><b>Confirmation of the lane's status and the approval route</b><span>Who holds the right of way, and which no-objection certificates apply (we expect RTA, DEWA, the telecom operator and Civil Defence).</span></div></li>
-    <li><div><b>Approval of the 90-day pilot</b><span>Low cost, reversible, and it produces evidence for the permanent design.</span></div></li>
+<section class="ask" id="ask"><div class="wrap">
+  <h2>Four decisions we are requesting</h2>
+  <ol>
+    <li><b>A site visit with the Public Facilities Agency</b><span>Walk the 72 m pilot sikka with residents and confirm it is suitable. About 30 minutes.</span></li>
+    <li><b>Confirmation of the lane's status and approval route</b><span>Who holds the right of way, and which no-objection certificates apply. We expect RTA, DEWA, the telecom operator and Civil Defence.</span></li>
+    <li><b>Approval of the 90-day pilot</b><span>Bollards, paint and planters on the existing pavers. Low cost, fully reversible, and it produces evidence for the permanent design.</span></li>
+    <li><b>A study of the Sikka to Sea trail under Dubai Walk</b><span>With RTA and the Municipality: confirm the second sikka, choose the street route and fix the Jumeirah Street crossing.</span></li>
   </ol>
 </div></section>
-
-<section><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Assumptions and open items</p>
-    <h2>What still needs checking</h2>
-  </div>
-  <ul class="plain small" style="max-width:72ch">
+<section class="sec" id="open" style="margin-top:0;border-top:0"><div class="wrap">
+  <h2>What still needs checking</h2>
+  <ul class="open">
+    <li><b>Images.</b> Only the "today" view at the start of the pilot sikka is a photograph. Every other view is computer-generated. Along the streets, the layout and building footprints are from OpenStreetMap; building heights, facades, walls, gates, parked cars and trees are assumed, and the "today" street views are a reconstruction, not photographs.</li>
+    <li><b>Route.</b> The trail is drawn from OpenStreetMap and has not been surveyed. The second sikka is mapped and visible on satellite imagery, not measured. Walking times assume about 4.7 km/h.</li>
     <li><b>Dimensions.</b> Length is 71.8 m kerb to kerb, measured on Google Maps satellite imagery. Width (about 6.5 to 7 m) and wall heights are estimated from that imagery and from photographs. A survey will change the quantities.</li>
     <li><b>Ownership and right of way.</b> Not yet confirmed. The approval bodies listed above are our expectation, not confirmed requirements.</li>
     <li><b>Clear route width.</b> 3.5 m is our working figure. Civil Defence and the right-of-way holder may set a different width, or a different height under the arches and sails.</li>
@@ -308,99 +213,27 @@ footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
     <li><b>Design detail.</b> Equipment, planting species, mural artwork and gateway names in the model are placeholders.</li>
   </ul>
 </div></section>
-
 <footer><div class="wrap">
-  <p>Concept prepared by residents of Jumeirah 2, November 2026. Images and model are illustrative. Lane length measured with the Google Maps distance tool on satellite imagery (Airbus, Maxar; map data 2026).</p>
+  <p>Concept prepared by residents of Jumeirah 2, November 2026. Images and model are illustrative. Lane length measured with the Google Maps distance tool on satellite imagery (Airbus, Maxar; map data 2026). Map and route data from OpenStreetMap contributors.</p>
   <ul>
     <li><a href="https://www.thenationalnews.com/news/uae/2026/04/05/dubai-to-open-35-parks-this-year/">The National: Dubai to open 35 parks this year</a></li>
     <li><a href="https://mediaoffice.ae/en/news/2026/april/05-04/dubai-municipality-35-parks">Dubai Media Office: Dubai Municipality, 35 parks</a></li>
     <li><a href="https://gulfnews.com/uae/environment/sheikh-hamdan-announces-152-new-dubai-parks-33km-of-cycling-tracks-1.500372870">Gulf News: 152 new parks, green space within 150 metres</a></li>
     <li><a href="https://www.mediaoffice.ae/en/news/2025/january/23-01/dubai-municipality-unveils-an-unfenced-family-park-in-al-aweer-ii">Dubai Media Office: unfenced family park in Al Aweer II</a></li>
+    <li><a href="https://mediaoffice.ae/en/news/2024/december/07-12/dubai-walk">Dubai Media Office: Dubai Walk</a></li>
   </ul>
 </div></footer>
-
-<script src="three.min.js"></script>
-<script src="model.js"></script>
 <script>
 (function () {
-  // photoreal walk with a today / proposed wipe: 64 rendered viewpoints one metre apart, cross-dissolved with a push-in
-  (function () {
-    var sc = document.getElementById('scrub'), sr = document.getElementById('scrubRange'), cv = document.getElementById('walkCv'), g = cv.getContext('2d');
-    var pos = document.getElementById('wpos'), out = document.getElementById('wposOut'), cap = document.getElementById('wcap'), play = document.getElementById('wplay');
-    var N = 63, p = 0, split = 0.5, playing = 0, last = 0, raf = 0, started = false, W = cv.width, H = cv.height;
-    var im = { a: [], b: [] }, T2 = 2 * Math.tan(33.5 * Math.PI / 180);
-    function url(k, i) { return i === 0 ? (k === 'a' ? 'after.jpg' : 'before.jpg') : 'walk/' + (k === 'a' ? 'after' : 'before') + '_' + (i < 10 ? '0' : '') + i + '.jpg'; }
-    function get(k, i, cb) {
-      var m = im[k][i]; if (m) { if (cb) { if (m.ok || m.bad) cb(); else m.cbs.push(cb); } return m; }
-      m = im[k][i] = new Image(); m.cbs = cb ? [cb] : []; m.decoding = 'async';
-      m.onload = function () { m.ok = true; req(); m.cbs.forEach(function (f) { f(); }); m.cbs = []; };
-      m.onerror = function () { m.bad = true; m.cbs.forEach(function (f) { f(); }); m.cbs = []; };
-      m.src = url(k, i); return m;
-    }
-    function ok(i) { return im.a[i] && im.a[i].ok && im.b[i] && im.b[i].ok; }
-    function near(i) { for (var d = 0; d <= N; d++) { if (i - d >= 0 && ok(i - d)) return i - d; if (i + d <= N && ok(i + d)) return i + d; } return -1; }
-    function vp(i) {                                  // where the lane's vanishing point sits in frame i (matches the render camera path)
-      var e = Math.min(1, i / 7); e = e * e * (3 - 2 * e);
-      return [0.5 + Math.tan(5 * (1 - e) * Math.PI / 180) / (0.75 * T2), 0.5 + Math.tan((-13.6 + 5.6 * e) * Math.PI / 180) / T2];
-    }
-    function blit(k, i, s, alpha) {
-      var m = im[k][i], v = vp(i); g.globalAlpha = alpha;
-      g.drawImage(m, v[0] * W * (1 - s), v[1] * H * (1 - s), W * s, H * s);
-    }
-    function paint(k) {
-      var i = Math.floor(p), f = p - i;
-      if (!ok(i)) { i = near(i); f = 0; if (i < 0) return; }
-      if (f > 0.001 && i < N && ok(i + 1)) { blit(k, i, 1 + f * 0.13, 1); blit(k, i + 1, 1 - (1 - f) * 0.1, f * f * (3 - 2 * f)); }
-      else blit(k, i, 1, 1);
-      g.globalAlpha = 1;
-    }
-    function draw() {
-      raf = 0;
-      if (playing) {
-        var t = performance.now(), dt = Math.min(0.1, (t - last) / 1000); last = t;
-        var nx = Math.min(N, Math.ceil(p + 0.001));
-        if (ok(nx)) p = Math.min(N, p + dt * 1.6);                 // about walking pace; waits if the next view is still loading
-        if (p >= N) stop();
-        sync();
-      }
-      var x = Math.round(split * W);
-      g.save(); g.beginPath(); g.rect(0, 0, x, H); g.clip(); paint('b'); g.restore();
-      g.save(); g.beginPath(); g.rect(x, 0, W - x, H); g.clip(); paint('a'); g.restore();
-      if (playing) req();
-    }
-    function req() { if (!raf) raf = requestAnimationFrame(draw); }
-    var Z = (window.Sikka && Sikka.ZONES) || [], ranges = [[0, 5], [5, 22], [22, 41], [41, 56], [56, 72]];
-    function sync() {
-      pos.value = p; var s = 3.4 + p; out.textContent = Math.round(s) + ' m from Street 26A';
-      if (Z.length) { var j = 0; for (var q = 0; q < ranges.length; q++) if (s + 6 >= ranges[q][0]) j = q; cap.firstChild.textContent = 'Ahead: ' + Z[j].name + ' · ' + Z[j].len; cap.lastChild.textContent = Z[j].text; }
-    }
-    function preload() {                              // fetch the views in walking order, two at a time, once someone starts to walk
-      if (started) return; started = true; var i = 1;
-      (function next() { if (i > N) return; var k = i++, left = 2, done = function () { if (!--left) next(); }; get('a', k, done); get('b', k, done); })();
-    }
-    function stop() { playing = 0; play.textContent = p >= N ? 'Walk again' : 'Walk the lane'; }
-    function go(v) { p = Math.max(0, Math.min(N, v)); get('a', Math.floor(p)); get('b', Math.floor(p)); get('a', Math.min(N, Math.floor(p) + 1)); get('b', Math.min(N, Math.floor(p) + 1)); sync(); req(); }
-    play.addEventListener('click', function () {
-      preload(); if (playing) { stop(); return; }
-      if (p >= N - 0.01) p = 0; playing = 1; last = performance.now(); play.textContent = 'Pause'; req();
-    });
-    pos.addEventListener('input', function () { preload(); if (playing) stop(); go(+pos.value); });
-    Z.forEach(function (z) {
-      var b = document.createElement('button'); b.textContent = z.name;
-      b.addEventListener('click', function () { preload(); if (playing) stop(); go(Math.round(Math.max(0, Math.min(N, z.s - 3.4 - 5)))); });
-      document.getElementById('wchips').appendChild(b);
-    });
-    function setScrub() { split = sr.value / 100; sc.style.setProperty('--p', sr.value + '%'); req(); }
-    sr.addEventListener('input', setScrub);
-    get('a', 0); get('b', 0); setScrub(); sync();
-    window.__walk = { go: go, state: function () { return { p: p, loaded: im.a.filter(function (m) { return m && m.ok; }).length + im.b.filter(function (m) { return m && m.ok; }).length }; } };
-  })();
-
+  var done = false, d = document.getElementById('m3');
+  function load(src, cb) { var e = document.createElement('script'); e.src = src; e.onload = cb; e.onerror = cb; document.body.appendChild(e); }
+  d.addEventListener('toggle', function () { if (!d.open || done) return; done = true; load('three.min.js', function () { load('model.js', init); }); });
+  function init() {
   // 3D viewer
   var stage = document.getElementById('stage'), cv = document.getElementById('gl'), cap = document.getElementById('zonecap');
   var R;
   try { if (!window.THREE || !window.Sikka) throw 0; R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); }
-  catch (e) { cap.innerHTML = '<b>3D view unavailable</b><span>This device could not start the live model. The walk at the top of the page shows the same proposal.</span>'; document.getElementById('split').style.display = 'none'; return; }
+  catch (e) { cap.innerHTML = '<b>3D view unavailable</b><span>This device could not start the 3D model. The street-level pictures above show the same proposal.</span>'; document.getElementById('split').style.display = 'none'; return; }
   var small = Math.min(window.innerWidth, window.innerHeight) < 700;
   R.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -500,8 +333,103 @@ footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
 
   if (window.ResizeObserver) new ResizeObserver(size).observe(stage); else window.addEventListener('resize', size);
   setSplit(st.split); syncPos(); size();
-  window.__sikka = { st: st, req: req, S: S, syncPos: syncPos, setSplit: setSplit };
+  }
+})();
+</script>
 
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, TOTAL = 1328.7, NF = 88;
+  // trail distance (m) where each stretch starts, and how large it is drawn (px per metre)
+  var SEG = [
+    { d: 0, s: 6, t: '0 min', n: 'Al Wasl Road', c: 'var(--sand)', h: 'The footpath from Al Wasl Road', p: 'An existing path between plots leads to Street 26A. The proposal replants and lights it as the front door of the trail.' },
+    { d: 124.4, s: 22, t: '2 min', n: 'Pilot sikka', c: 'var(--sikka)', h: 'The pilot play sikka', p: 'The lane between Street 26A and 24A becomes a park for children under 8. The red half stays a 3.5 m clear route.' },
+    { d: 205.4, s: 22, t: '3 min', n: 'Second sikka', c: 'var(--sikka2)', h: 'The second play sikka', p: 'The same lane continues to Street 22A and takes the same design once the pilot has proved it.' },
+    { d: 269.1, s: 3, t: '4 to 13 min', n: 'Green streets', c: 'var(--green)', h: 'Green streets', p: 'Street 22A, Street 20A and 9A Street gain shade trees and a paved walking strip, the same clear route carried on.' },
+    { d: 1029.4, s: 12, t: '13 min', n: 'Crossing', c: 'var(--cross)', h: 'The Jumeirah Street crossing', p: 'One signalled crossing, timed with the boulevard Dubai Walk already plans for Jumeirah Street.' },
+    { d: 1042.3, s: 3, t: '14 to 17 min', n: 'To the beach', c: 'var(--sea)', h: 'Beach access to Jumeirah Public Beach', p: 'The last 290 m to the sand, beside an existing playground, walking track and step-free beach access.' }
+  ];
+  var ZONES = [[0, 5, 'Gateway', 1], [5, 20, 'Toddler garden', 0, 'ages 1 to 4', '#2aa39c'], [20, 23, '', 1], [23, 40, 'Junior play', 0, 'ages 4 to 8', '#ef8f73'], [40, 43, '', 1], [43, 54, 'Games court', 0, '', '#7fb0e0'], [54, 58, '', 1], [58, 67, 'Family majlis', 0, '', '#dcbb82'], [67, 72, 'Gateway', 1]];
+  var STREETS = [[269.1, 'Street 22A'], [353.2, 'Link to 20A'], [440.9, 'Street 20A'], [598.5, '9A Street'], [1042.3, 'Beach access']];
+  var strip = $('strip'), sc = $('sc'), k = 1, X = [], mark = 0, mode = 'S';
+  function scale() { k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1; var x = 0; X = SEG.map(function (s, i) { var v = x; x += ((SEG[i + 1] ? SEG[i + 1].d : TOTAL) - s.d) * s.s * k; return v; }); X.push(x); mark = document.querySelector('.pin').offsetLeft; }
+  function xOf(d) { d = Math.max(0, Math.min(TOTAL, d)); for (var i = SEG.length - 1; i >= 0; i--) if (d >= SEG[i].d) return X[i] + (d - SEG[i].d) * SEG[i].s * k; return 0; }
+  function dOf(x) { x = Math.max(0, Math.min(X[X.length - 1], x)); for (var i = SEG.length - 1; i >= 0; i--) if (x >= X[i]) return SEG[i].d + (x - X[i]) / (SEG[i].s * k); return 0; }
+  function box(cls, d0, d1, html, style) { var e = document.createElement('div'); e.className = cls; e.style.left = (mark + xOf(d0)) + 'px'; e.style.width = (xOf(d1) - xOf(d0)) + 'px'; if (style) e.style.cssText += ';' + style; if (html) e.innerHTML = html; strip.appendChild(e); return e; }
+  function sikka(d0, len, label) {                    // a play sikka: zones above the clear route
+    var pad = 4.2, f = (len - 2 * pad) / 72;
+    box('ctx bare', d0, d0 + len, label + '<small>Today: bare pavers between two walls</small>').classList.add('t');
+    box('ctx bay p', d0, d0 + pad); box('ctx bay p', d0 + len - pad, d0 + len);
+    ZONES.forEach(function (z) { var a = d0 + pad + z[0] * f, b = d0 + pad + z[1] * f; if (z[3]) box('ctx bay p', a, b); else box('ctx p', a, b, z[2] + (z[4] ? '<small>' + z[4] + '</small>' : ''), 'background:' + z[5]); });
+  }
+  function build() {
+    scale(); strip.innerHTML = ''; strip.style.width = (mark + X[X.length - 1] + window.innerWidth * 0.75) + 'px';
+    box('ctx plots', 0, 124.4, 'Al Wasl Road<small>footpath, then a few steps on Street 26A</small>');
+    sikka(124.4, 81, 'Pilot sikka'); sikka(205.4, 63.7, 'Second sikka');
+    STREETS.forEach(function (s, i) { var e = (STREETS[i + 1] && i < 3) ? STREETS[i + 1][0] : (i === 3 ? 1029.4 : 1280); box('ctx street t', s[0], e, s[1]); box('ctx street p', s[0], e, s[1] + '<small>shade trees both sides</small>'); });
+    box('ctx street', 1029.4, 1042.3, 'Jumeirah St');
+    box('ctx beach', 1280, TOTAL, 'Jumeirah Public Beach'); box('ctx seab', TOTAL, TOTAL, 'Arabian Gulf', 'width:' + (window.innerWidth * 0.75) + 'px;height:85%;color:#06324a');
+    // the route: one continuous strip in the proposal; three different surfaces today
+    box('rt t', 0, 124.4, '', 'background:#cdbfa6'); box('rt t', 124.4, 269.1, '', 'background:#8a6c68'); box('rt t', 269.1, 1280, '', 'background:#63676d'); box('rt t', 1280, TOTAL, '', 'background:#ead9ad');
+    box('rt p', 0, 124.4, 'Start here', 'font-size:' + 46 * k + 'px');
+    box('rt p', 124.4, 205.4, 'Turn this sikka into a children\'s park', 'font-size:' + 84 * k + 'px');
+    box('rt p', 205.4, 269.1, 'Then the next one', 'font-size:' + 84 * k + 'px');
+    box('rt p', 269.1, 1029.4, 'One clear route, shaded all the way to the beach', 'font-size:' + 62 * k + 'px;letter-spacing:.06em');
+    box('rt p zeb', 1029.4, 1042.3, ''); box('rt p', 1042.3, TOTAL, 'The sea', 'font-size:' + 84 * k + 'px;justify-content:flex-end;padding-right:30px');
+    box('rule', 0, TOTAL);
+    for (var m = 0; m <= 17; m++) { var d = Math.min(TOTAL, m * 78.16); box('tick', d, d, m + ' min · ' + Math.round(d / 10) * 10 + ' m', 'width:auto'); }
+    strip.classList.toggle('today', mode === 'T');
+  }
+  // overview bands, sized by time
+  var over = $('over'), oi = $('oi');
+  SEG.forEach(function (s, i) { var b = document.createElement('button'), len = (SEG[i + 1] ? SEG[i + 1].d : TOTAL) - s.d; b.style.background = s.c; b.style.flex = Math.max(len, 150) + ' 1 0'; b.setAttribute('aria-label', s.t + ', ' + s.n); b.innerHTML = '<b><em class="lg">' + s.t + '</em><em class="sm">' + s.t.replace(' min', '').replace(' to ', '\u2013') + '</em></b><span>' + s.n + '</span>'; b.addEventListener('click', function () { stop(); sc.scrollTo({ left: xOf(s.d + (i === 0 ? 0 : 3)), behavior: 'smooth' }); }); over.insertBefore(b, oi); s.btn = b; });
+  var RT = [[36, 319, 0], [58, 319, 21.2], [136, 326, 96.5], [137, 297, 124.4], [221, 304, 205.4], [287, 310, 269.1], [296, 223, 353.2], [387, 229, 440.9], [404, 66, 598.5], [850, 110, 1029.4], [860, 119, 1042.4], [889, 92, 1080.5], [905, 93, 1095.9], [917, 72, 1119.1], [977, 73, 1176.8], [972, 121, 1223.2], [1044, 128, 1292.8], [1081, 123, 1328.7]], md = $('md');
+  function mapAt(d) { var k = 1; while (k < RT.length - 1 && RT[k][2] < d) k++; var a = RT[k - 1], b = RT[k], f = Math.max(0, Math.min(1, (d - a[2]) / (b[2] - a[2]))); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
+  $('map').addEventListener('click', function (e) { var sv = $('mp'), pt = sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(sv.getScreenCTM().inverse()); var x = pt.x, y = pt.y, best = 0, bd = 1e9; for (var d = 0; d <= TOTAL; d += 4) { var p = mapAt(d), q = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (q < bd) { bd = q; best = d; } } stop(); sc.scrollTo({ left: xOf(best), behavior: 'smooth' }); });
+  var lastF = -1, lastS = -1;
+  function upd() {
+    var d = dOf(sc.scrollLeft), si = 0; for (var i = 0; i < SEG.length; i++) if (d >= SEG[i].d) si = i;
+    var s = SEG[si], nx = SEG[si + 1] ? SEG[si + 1].d : TOTAL, b = s.btn, fr = (d - s.d) / (nx - s.d);
+    if (!s.gl) SEG.forEach(function (q) { q.gl = [q.btn.offsetLeft, q.btn.offsetWidth]; }); oi.style.transform = 'translateX(' + (s.gl[0] + s.gl[1] * fr).toFixed(1) + 'px)'; var mp_ = mapAt(d); md.setAttribute('cx', mp_[0]); md.setAttribute('cy', mp_[1]);
+    var name = s.h;
+    if (si === 1 || si === 2) { var len = nx - s.d, m = (d - s.d - 4.2) / ((len - 8.4) / 72); ZONES.forEach(function (z) { if (m >= z[0] && m < z[1] && z[2]) name = s.h + ': ' + z[2].toLowerCase(); }); }
+    var t1 = 'Minute ' + Math.round(d / 78.16) + (d >= TOTAL - 1 ? ': the sea' : ''), t2 = Math.round(d / 5) * 5 + ' m from Al Wasl Road · ' + name;
+    if (t1 !== upd.a) { upd.a = t1; $('rd').textContent = t1; } if (t2 !== upd.b) { upd.b = t2; $('wh').textContent = t2; }
+    if (si !== lastS) { lastS = si; $('wt').textContent = s.p; }
+    pic(d, name);
+  }
+  // the picture: frames 15 m apart, joined by a slow push-in and a short blend so movement reads as continuous
+  var CACHE = {}, RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, cur = { b: '', t: '' }, idle = 0;
+  function url(st, f) { return 'trail/' + st + ('00' + f).slice(-3) + '.jpg'; }
+  function ready(u) { var c = CACHE[u]; if (!c) { c = CACHE[u] = { ok: false, im: new Image() }; c.im.decoding = 'async'; c.im.onload = function () { var fin = function () { c.ok = true; raf(); }; if (c.im.decode) c.im.decode().then(fin, fin); else fin(); }; c.im.src = u; } return c.ok; }
+  function show(id, u) { var e = $(id); if (e.getAttribute('data-u') === u) return true; if (!ready(u)) return false; e.src = u; e.setAttribute('data-u', u); return true; }
+  function pic(d, name) {
+    var pos = d / TOTAL * (NF - 1), f0 = Math.max(0, Math.min(NF - 1, Math.floor(pos))), fr = Math.min(1, pos - f0), f1 = Math.min(NF - 1, f0 + 1), photo = d >= 124.4 && d < 137, shot = $('shot');
+    if (photo) { fr = 0; show('ib', 'photo_b.jpg'); show('ia', 'photo_a.jpg'); }
+    else { if (!show('ib', url('b', f0)) | !show('ia', url('a', f0))) fr = Math.min(fr, 0.6); }
+    var o = photo ? 0 : Math.max(0, Math.min(1, (fr - 0.6) / 0.4)); if (o > 0 && (!show('ib2', url('b', f1)) | !show('ia2', url('a', f1)))) o = 0;
+    if (!walking && idle) o = o > 0.5 ? 1 : 0;
+    var sc1 = RM || photo ? 1 : 1 + 0.07 * fr; $('ib').style.transform = $('ia').style.transform = 'scale(' + sc1.toFixed(4) + ')';
+    $('ib2').style.opacity = $('ia2').style.opacity = o;
+    if (cur.b !== f0 + '|' + photo) { cur.b = f0 + '|' + photo; $('ib').alt = name + ', today'; $('ia').alt = name + ', proposed'; for (var q = f0 + 1; q <= Math.min(NF - 1, f0 + 4); q++) { ready(url('a', q)); ready(url('b', q)); } if (f0 > 0) { ready(url('a', f0 - 1)); ready(url('b', f0 - 1)); } }
+  }
+  var rq = 0, idleT = 0;
+  function raf() { if (!rq) rq = requestAnimationFrame(function () { rq = 0; upd(); }); }
+  sc.addEventListener('scroll', function () { idle = 0; $('shot').classList.remove('snap'); raf(); clearTimeout(idleT); idleT = setTimeout(function () { idle = 1; $('shot').classList.add('snap'); raf(); }, 220); }, { passive: true });
+  // today / split / proposed drives the picture and the plan together
+  var rng = $('rng'), shot = $('shot');
+  function wipe(v) { rng.value = v; shot.style.setProperty('--p', v + '%'); var hide = v <= 2 || v >= 98; $('sb').style.display = $('sk').style.display = hide ? 'none' : ''; $('tl').style.display = v <= 2 ? 'none' : ''; $('tr').style.display = v >= 98 ? 'none' : ''; }
+  function setMode(m) { mode = m; [['T', 'mT'], ['S', 'mS'], ['P', 'mP']].forEach(function (q) { $(q[1]).setAttribute('aria-pressed', q[0] === m ? 'true' : 'false'); }); wipe(m === 'T' ? 100 : m === 'P' ? 0 : 50); strip.classList.toggle('today', m === 'T'); }
+  $('mT').addEventListener('click', function () { setMode('T'); }); $('mS').addEventListener('click', function () { setMode('S'); }); $('mP').addEventListener('click', function () { setMode('P'); });
+  rng.addEventListener('input', function () { wipe(+rng.value); });
+  // walk: glide along the lane; slower through the sikkas because they are drawn larger
+  var walking = 0, t0 = 0, wx = 0;
+  function stop() { if (walking) { walking = 0; $('walk').textContent = 'Walk the trail'; } }
+  function step(t) { if (!walking) return; var dt = Math.min(60, t - t0); t0 = t; wx += dt * 0.11 * Math.max(1, k * 1.4); sc.scrollLeft = wx; if (wx >= X[X.length - 1] - 1) { stop(); return; } requestAnimationFrame(step); }
+  $('walk').addEventListener('click', function () { if (walking) { stop(); return; } if (sc.scrollLeft >= X[X.length - 1] - 2) sc.scrollLeft = 0; walking = 1; wx = sc.scrollLeft; t0 = performance.now(); this.textContent = 'Pause'; requestAnimationFrame(step); });
+  sc.addEventListener('pointerdown', stop); sc.addEventListener('wheel', stop, { passive: true });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var d = dOf(sc.scrollLeft); build(); SEG.forEach(function (q) { q.gl = null; }); sc.scrollLeft = xOf(d); upd(); }, 150); });
+  build(); setMode('S'); sc.scrollLeft = Math.ceil(xOf(126)); upd();
 })();
 </script>
 </body>
